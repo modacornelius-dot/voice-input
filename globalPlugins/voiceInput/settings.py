@@ -105,7 +105,7 @@ class VoiceInputSettingsPanel(SettingsPanel):
         self.targetLanguageChoice.Enable(config.conf["voiceInput"]["enableTranslation"])
         
         self.muteTeamTalkCb = sHelper.addItem(
-            wx.CheckBox(self, label="Auto-toggle TeamTalk microphone transmission while recording (Shift+Ctrl+A)")
+            wx.CheckBox(self, label="Auto-toggle TeamTalk microphone transmission while recording (Left Ctrl + Left Shift + Right Ctrl)")
         )
         self.muteTeamTalkCb.SetValue(config.conf["voiceInput"]["muteTeamTalk"])
         

@@ -1,3 +1,4 @@
+import time
 import ctypes
 from ctypes import wintypes
 
@@ -5,10 +6,9 @@ KEYEVENTF_UNICODE = 0x0004
 KEYEVENTF_KEYUP = 0x0002
 INPUT_KEYBOARD = 1
 
-VK_CONTROL = 0x11
-VK_SHIFT = 0x10
-VK_MENU = 0x12
-VK_A = 0x41
+VK_LCONTROL = 162
+VK_LSHIFT = 160
+VK_RCONTROL = 163
 
 class KEYBDINPUT(ctypes.Structure):
     _fields_ = [
@@ -49,10 +49,11 @@ class INPUT(ctypes.Structure):
         ("u", INPUT_UNION)
     ]
 
-def send_shortcut_combo(vks=(VK_CONTROL, VK_SHIFT, VK_A)):
+def send_shortcut_combo(vks=(VK_LCONTROL, VK_LSHIFT, VK_RCONTROL)):
     user32 = ctypes.windll.user32
     for vk in vks:
         user32.keybd_event(vk, 0, 0, 0)
+    time.sleep(0.03)
     for vk in reversed(vks):
         user32.keybd_event(vk, 0, KEYEVENTF_KEYUP, 0)
 
