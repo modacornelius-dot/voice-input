@@ -3,7 +3,7 @@
 * **Author:** CYBER ZEN
 * **Version:** 1.0
 * **Minimum NVDA Version:** 2019.3
-* **Last Tested NVDA Version:** 2026.2
+* **Last Tested NVDA Version:** 2026.1
 * **Compatibility:** Windows 7 / 8 / 10 / 11 (32-bit and 64-bit)
 
 ---
