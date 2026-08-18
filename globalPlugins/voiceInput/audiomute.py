@@ -8,6 +8,7 @@ except ImportError:
     comtypes = None
 
 IID_ISimpleAudioVolume = GUID("{87CE5498-68D6-44E5-9215-6DA47EF883D8}") if comtypes else None
+IID_IAudioSessionControl = GUID("{F4B1A599-7266-4319-A8CA-E70ACB11E8CD}") if comtypes else None
 IID_IAudioSessionManager2 = GUID("{77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F}") if comtypes else None
 IID_IMMDeviceEnumerator = GUID("{A95664D2-9614-4F35-A746-DE8DB63617E6}") if comtypes else None
 CLSID_MMDeviceEnumerator = GUID("{BCDE0395-E52F-467C-8E3D-C4579291692E}") if comtypes else None
@@ -30,7 +31,7 @@ if comtypes:
         ]
 
     class IAudioSessionControl(IUnknown):
-        _iid_ = GUID('{F4B1A599-7266-4319-A8CA-E70ACB11E8CD}')
+        _iid_ = IID_IAudioSessionControl
         _methods_ = [
             COMMETHOD([], HRESULT, 'GetState', (['out'], POINTER(c_int), 'pRetVal')),
             COMMETHOD([], HRESULT, 'GetDisplayName', (['out'], POINTER(wintypes.LPWSTR), 'pRetVal')),
@@ -119,6 +120,12 @@ class AudioMuter:
                     for s_idx in range(count):
                         try:
                             session = session_enum.GetSession(s_idx)
+                            disp_name = session.GetDisplayName() or ""
+                            icon_path = session.GetIconPath() or ""
+                            
+                            if "audiosrv" in disp_name.lower() or "audiosrv" in icon_path.lower():
+                                continue
+                                
                             vol = session.QueryInterface(ISimpleAudioVolume)
                             if not vol.GetMute():
                                 vol.SetMute(True, None)
