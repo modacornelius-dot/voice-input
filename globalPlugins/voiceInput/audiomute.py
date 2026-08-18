@@ -1,6 +1,5 @@
-import os
 import ctypes
-from ctypes import wintypes, HRESULT, POINTER, c_float, c_int, c_void_p
+from ctypes import wintypes, HRESULT, POINTER, c_float, c_int, c_void_p, byref
 
 try:
     import comtypes
@@ -9,10 +8,10 @@ except ImportError:
     comtypes = None
 
 IID_ISimpleAudioVolume = GUID("{87CE5498-68D6-44E5-9215-6DA47EF883D8}") if comtypes else None
-IID_IAudioSessionControl2 = GUID("{BFB7FF88-7239-4FC9-8FA8-8809CBE93531}") if comtypes else None
 IID_IAudioSessionManager2 = GUID("{77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F}") if comtypes else None
 IID_IMMDeviceEnumerator = GUID("{A95664D2-9614-4F35-A746-DE8DB63617E6}") if comtypes else None
 CLSID_MMDeviceEnumerator = GUID("{BCDE0395-E52F-467C-8E3D-C4579291692E}") if comtypes else None
+IID_IMMDeviceCollection = GUID("{0BD7A1BE-7A1A-44DB-8397-CC5392387B4E}") if comtypes else None
 
 if comtypes:
     class ISimpleAudioVolume(IUnknown):
@@ -44,16 +43,6 @@ if comtypes:
             COMMETHOD([], HRESULT, 'UnregisterAudioSessionNotification', (['in'], c_void_p, 'NewNotifications'))
         ]
 
-    class IAudioSessionControl2(IAudioSessionControl):
-        _iid_ = IID_IAudioSessionControl2
-        _methods_ = [
-            COMMETHOD([], HRESULT, 'GetSessionIdentifier', (['out'], POINTER(wintypes.LPWSTR), 'pRetVal')),
-            COMMETHOD([], HRESULT, 'GetSessionInstanceIdentifier', (['out'], POINTER(wintypes.LPWSTR), 'pRetVal')),
-            COMMETHOD([], HRESULT, 'GetProcessId', (['out'], POINTER(wintypes.DWORD), 'pRetVal')),
-            COMMETHOD([], HRESULT, 'IsSystemSoundsSession'),
-            COMMETHOD([], HRESULT, 'SetDuckingPreference', (['in'], wintypes.BOOL, 'optOut'))
-        ]
-
     class IAudioSessionEnumerator(IUnknown):
         _iid_ = GUID('{E2F5E06D-60B0-452E-A814-3FF87FF0E424}')
         _methods_ = [
@@ -76,16 +65,23 @@ if comtypes:
     class IMMDevice(IUnknown):
         _iid_ = GUID('{D666063F-1587-4E43-81F1-B948E807363F}')
         _methods_ = [
-            COMMETHOD([], HRESULT, 'Activate', (['in'], POINTER(GUID), 'iid'), (['in'], wintypes.DWORD, 'dwClsCtx'), (['in'], POINTER(c_int), 'pActivationParams'), (['out'], POINTER(POINTER(IUnknown)), 'ppInterface')),
+            COMMETHOD([], HRESULT, 'Activate', (['in'], POINTER(GUID), 'iid'), (['in'], wintypes.DWORD, 'dwClsCtx'), (['in'], c_void_p, 'pActivationParams'), (['out'], POINTER(POINTER(IUnknown)), 'ppInterface')),
             COMMETHOD([], HRESULT, 'OpenPropertyStore', (['in'], wintypes.DWORD, 'stgmAccess'), (['out'], POINTER(c_void_p), 'ppProperties')),
             COMMETHOD([], HRESULT, 'GetId', (['out'], POINTER(wintypes.LPWSTR), 'ppstrId')),
             COMMETHOD([], HRESULT, 'GetState', (['out'], POINTER(wintypes.DWORD), 'pdwState'))
         ]
 
+    class IMMDeviceCollection(IUnknown):
+        _iid_ = IID_IMMDeviceCollection
+        _methods_ = [
+            COMMETHOD([], HRESULT, 'GetCount', (['out'], POINTER(wintypes.UINT), 'pcDevices')),
+            COMMETHOD([], HRESULT, 'GetDevice', (['in'], wintypes.UINT, 'nDevice'), (['out'], POINTER(POINTER(IMMDevice)), 'ppDevice'))
+        ]
+
     class IMMDeviceEnumerator(IUnknown):
         _iid_ = IID_IMMDeviceEnumerator
         _methods_ = [
-            COMMETHOD([], HRESULT, 'EnumAudioEndpoints', (['in'], c_int, 'dataFlow'), (['in'], wintypes.DWORD, 'dwStateMask'), (['out'], POINTER(c_void_p), 'ppDevices')),
+            COMMETHOD([], HRESULT, 'EnumAudioEndpoints', (['in'], c_int, 'dataFlow'), (['in'], wintypes.DWORD, 'dwStateMask'), (['out'], POINTER(POINTER(IMMDeviceCollection)), 'ppDevices')),
             COMMETHOD([], HRESULT, 'GetDefaultAudioEndpoint', (['in'], c_int, 'dataFlow'), (['in'], c_int, 'role'), (['out'], POINTER(POINTER(IMMDevice)), 'ppEndpoint')),
             COMMETHOD([], HRESULT, 'GetDevice', (['in'], wintypes.LPCWSTR, 'pwstrId'), (['out'], POINTER(POINTER(IMMDevice)), 'ppDevice')),
             COMMETHOD([], HRESULT, 'RegisterEndpointNotificationCallback', (['in'], c_void_p, 'pClient')),
@@ -108,25 +104,27 @@ class AudioMuter:
                 IMMDeviceEnumerator,
                 comtypes.CLSCTX_INPROC_SERVER
             )
-            device = enumerator.GetDefaultAudioEndpoint(1, 0)
-            mgr_unknown = device.Activate(IID_IAudioSessionManager2, comtypes.CLSCTX_ALL, None)
-            mgr = mgr_unknown.QueryInterface(IAudioSessionManager2)
-            session_enum = mgr.GetSessionEnumerator()
-            count = session_enum.GetCount()
-            current_pid = os.getpid()
             
-            for i in range(count):
+            endpoints = enumerator.EnumAudioEndpoints(1, 1)
+            num_endpoints = endpoints.GetCount()
+            
+            for ep_idx in range(num_endpoints):
                 try:
-                    session = session_enum.GetSession(i)
-                    session2 = session.QueryInterface(IAudioSessionControl2)
-                    pid = session2.GetProcessId()
-                    if pid == current_pid or pid == 0:
-                        continue
+                    device = endpoints.GetDevice(ep_idx)
+                    mgr_unknown = device.Activate(byref(IID_IAudioSessionManager2), comtypes.CLSCTX_ALL, None)
+                    mgr = mgr_unknown.QueryInterface(IAudioSessionManager2)
+                    session_enum = mgr.GetSessionEnumerator()
+                    count = session_enum.GetCount()
                     
-                    vol = session.QueryInterface(ISimpleAudioVolume)
-                    if not vol.GetMute():
-                        vol.SetMute(True, None)
-                        self._muted_volumes.append(vol)
+                    for s_idx in range(count):
+                        try:
+                            session = session_enum.GetSession(s_idx)
+                            vol = session.QueryInterface(ISimpleAudioVolume)
+                            if not vol.GetMute():
+                                vol.SetMute(True, None)
+                                self._muted_volumes.append(vol)
+                        except Exception:
+                            continue
                 except Exception:
                     continue
                     

@@ -53,7 +53,12 @@ confspec = {
     "voiceFeedback": "boolean(default=True)"
 }
 
-class VoiceInputSettingsPanel(gui.SettingsPanel):
+try:
+    from gui.settingsDialogs import SettingsPanel
+except (ImportError, AttributeError):
+    SettingsPanel = gui.SettingsPanel
+
+class VoiceInputSettingsPanel(SettingsPanel):
     title = "Voice Input"
     
     def makeSettings(self, settingsSizer):
