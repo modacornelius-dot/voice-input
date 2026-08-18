@@ -10,11 +10,10 @@ import core
 
 from .settings import VoiceInputSettingsPanel, confspec
 from .sound import play_sound
-from .keyboard import type_text
+from .keyboard import type_text, send_shortcut_combo
 from .punctuation import apply_punctuations
 from .translator import translate_to_target
 from .recognizer import SpeechRecognizer
-from .audiomute import AudioMuter
 
 config.conf.spec["voiceInput"] = confspec
 
@@ -33,14 +32,16 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         super(GlobalPlugin, self).__init__()
         gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(VoiceInputSettingsPanel)
         self.recognizer = SpeechRecognizer()
-        self.audio_muter = AudioMuter()
+        self.is_tt_muted = False
         self.lock = threading.Lock()
         
     def terminate(self):
-        try:
-            self.audio_muter.unmute_other_apps()
-        except Exception:
-            pass
+        if self.is_tt_muted:
+            try:
+                send_shortcut_combo()
+                self.is_tt_muted = False
+            except Exception:
+                pass
         try:
             gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(VoiceInputSettingsPanel)
         except (ValueError, AttributeError):
@@ -58,25 +59,26 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     
     def start_recording(self):
         try:
-            if config.conf["voiceInput"]["muteOtherApps"]:
-                self.audio_muter.mute_other_apps()
+            if config.conf["voiceInput"]["muteTeamTalk"]:
+                send_shortcut_combo()
+                self.is_tt_muted = True
             self.recognizer.start()
             play_sound("start")
             notify("Recording started.")
         except Exception as e:
-            self.audio_muter.unmute_other_apps()
+            if self.is_tt_muted:
+                send_shortcut_combo()
+                self.is_tt_muted = False
             play_sound("error")
             notify(str(e))
             
     def stop_recording(self):
-        try:
-            if config.conf["voiceInput"]["muteOtherApps"]:
-                self.audio_muter.unmute_other_apps()
-        except Exception:
-            pass
         play_sound("stop")
         notify("Processing...")
         wav_path = self.recognizer.stop()
+        if config.conf["voiceInput"]["muteTeamTalk"] and self.is_tt_muted:
+            send_shortcut_combo()
+            self.is_tt_muted = False
         threading.Thread(target=self._process_transcription, args=(wav_path,), daemon=True).start()
         
     def _process_transcription(self, wav_path):

@@ -2,6 +2,11 @@ import wx
 import gui
 import config
 
+try:
+    from gui.settingsDialogs import SettingsPanel
+except (ImportError, AttributeError):
+    SettingsPanel = gui.SettingsPanel
+
 SPEECH_LANGUAGES = [
     ("id-ID", "Indonesian (Indonesia)"),
     ("en-US", "English (United States)"),
@@ -48,15 +53,10 @@ confspec = {
     "enablePunctuation": "boolean(default=True)",
     "enableTranslation": "boolean(default=False)",
     "targetLanguage": "string(default=\"en\")",
-    "muteOtherApps": "boolean(default=True)",
+    "muteTeamTalk": "boolean(default=True)",
     "soundFeedback": "boolean(default=True)",
     "voiceFeedback": "boolean(default=True)"
 }
-
-try:
-    from gui.settingsDialogs import SettingsPanel
-except (ImportError, AttributeError):
-    SettingsPanel = gui.SettingsPanel
 
 class VoiceInputSettingsPanel(SettingsPanel):
     title = "Voice Input"
@@ -104,10 +104,10 @@ class VoiceInputSettingsPanel(SettingsPanel):
         self.targetLanguageChoice.SetSelection(target_idx)
         self.targetLanguageChoice.Enable(config.conf["voiceInput"]["enableTranslation"])
         
-        self.muteOtherAppsCb = sHelper.addItem(
-            wx.CheckBox(self, label="Mute microphone in other applications while recording")
+        self.muteTeamTalkCb = sHelper.addItem(
+            wx.CheckBox(self, label="Auto-toggle TeamTalk microphone transmission while recording (Shift+Ctrl+A)")
         )
-        self.muteOtherAppsCb.SetValue(config.conf["voiceInput"]["muteOtherApps"])
+        self.muteTeamTalkCb.SetValue(config.conf["voiceInput"]["muteTeamTalk"])
         
         self.soundFeedbackCb = sHelper.addItem(
             wx.CheckBox(self, label="Play sound feedback")
@@ -134,6 +134,6 @@ class VoiceInputSettingsPanel(SettingsPanel):
         if sel_target != wx.NOT_FOUND and sel_target < len(TARGET_LANGUAGES):
             config.conf["voiceInput"]["targetLanguage"] = TARGET_LANGUAGES[sel_target][0]
             
-        config.conf["voiceInput"]["muteOtherApps"] = self.muteOtherAppsCb.GetValue()
+        config.conf["voiceInput"]["muteTeamTalk"] = self.muteTeamTalkCb.GetValue()
         config.conf["voiceInput"]["soundFeedback"] = self.soundFeedbackCb.GetValue()
         config.conf["voiceInput"]["voiceFeedback"] = self.voiceFeedbackCb.GetValue()

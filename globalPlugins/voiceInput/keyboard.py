@@ -5,6 +5,11 @@ KEYEVENTF_UNICODE = 0x0004
 KEYEVENTF_KEYUP = 0x0002
 INPUT_KEYBOARD = 1
 
+VK_CONTROL = 0x11
+VK_SHIFT = 0x10
+VK_MENU = 0x12
+VK_A = 0x41
+
 class KEYBDINPUT(ctypes.Structure):
     _fields_ = [
         ("wVk", wintypes.WORD),
@@ -43,6 +48,13 @@ class INPUT(ctypes.Structure):
         ("type", wintypes.DWORD),
         ("u", INPUT_UNION)
     ]
+
+def send_shortcut_combo(vks=(VK_CONTROL, VK_SHIFT, VK_A)):
+    user32 = ctypes.windll.user32
+    for vk in vks:
+        user32.keybd_event(vk, 0, 0, 0)
+    for vk in reversed(vks):
+        user32.keybd_event(vk, 0, KEYEVENTF_KEYUP, 0)
 
 def type_text(text):
     if not text:
