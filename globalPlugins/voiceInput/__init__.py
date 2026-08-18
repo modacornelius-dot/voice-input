@@ -14,6 +14,7 @@ from .keyboard import type_text
 from .punctuation import apply_punctuations
 from .translator import translate_to_target
 from .recognizer import SpeechRecognizer
+from .audiomute import AudioMuter
 
 config.conf.spec["voiceInput"] = confspec
 
@@ -32,9 +33,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         super(GlobalPlugin, self).__init__()
         gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(VoiceInputSettingsPanel)
         self.recognizer = SpeechRecognizer()
+        self.audio_muter = AudioMuter()
         self.lock = threading.Lock()
         
     def terminate(self):
+        try:
+            self.audio_muter.unmute_other_apps()
+        except Exception:
+            pass
         try:
             gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(VoiceInputSettingsPanel)
         except (ValueError, AttributeError):
@@ -52,14 +58,22 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     
     def start_recording(self):
         try:
+            if config.conf["voiceInput"]["muteOtherApps"]:
+                self.audio_muter.mute_other_apps()
             self.recognizer.start()
             play_sound("start")
             notify("Recording started.")
         except Exception as e:
+            self.audio_muter.unmute_other_apps()
             play_sound("error")
             notify(str(e))
             
     def stop_recording(self):
+        try:
+            if config.conf["voiceInput"]["muteOtherApps"]:
+                self.audio_muter.unmute_other_apps()
+        except Exception:
+            pass
         play_sound("stop")
         notify("Processing...")
         wav_path = self.recognizer.stop()

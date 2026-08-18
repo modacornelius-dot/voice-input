@@ -48,6 +48,7 @@ confspec = {
     "enablePunctuation": "boolean(default=True)",
     "enableTranslation": "boolean(default=False)",
     "targetLanguage": "string(default=\"en\")",
+    "muteOtherApps": "boolean(default=True)",
     "soundFeedback": "boolean(default=True)",
     "voiceFeedback": "boolean(default=True)"
 }
@@ -98,6 +99,11 @@ class VoiceInputSettingsPanel(gui.SettingsPanel):
         self.targetLanguageChoice.SetSelection(target_idx)
         self.targetLanguageChoice.Enable(config.conf["voiceInput"]["enableTranslation"])
         
+        self.muteOtherAppsCb = sHelper.addItem(
+            wx.CheckBox(self, label="Mute microphone in other applications while recording")
+        )
+        self.muteOtherAppsCb.SetValue(config.conf["voiceInput"]["muteOtherApps"])
+        
         self.soundFeedbackCb = sHelper.addItem(
             wx.CheckBox(self, label="Play sound feedback")
         )
@@ -123,5 +129,6 @@ class VoiceInputSettingsPanel(gui.SettingsPanel):
         if sel_target != wx.NOT_FOUND and sel_target < len(TARGET_LANGUAGES):
             config.conf["voiceInput"]["targetLanguage"] = TARGET_LANGUAGES[sel_target][0]
             
+        config.conf["voiceInput"]["muteOtherApps"] = self.muteOtherAppsCb.GetValue()
         config.conf["voiceInput"]["soundFeedback"] = self.soundFeedbackCb.GetValue()
         config.conf["voiceInput"]["voiceFeedback"] = self.voiceFeedbackCb.GetValue()
