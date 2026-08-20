@@ -49,91 +49,86 @@ TARGET_LANGUAGES = [
 ]
 
 confspec = {
+    "apiKey": "string(default=\"\")",
     "speechLanguage": "string(default=\"id-ID\")",
     "enablePunctuation": "boolean(default=True)",
     "enableTranslation": "boolean(default=False)",
     "targetLanguage": "string(default=\"en\")",
-    "muteTeamTalk": "boolean(default=True)",
     "soundFeedback": "boolean(default=True)",
     "voiceFeedback": "boolean(default=True)"
 }
 
+
 class VoiceInputSettingsPanel(SettingsPanel):
     title = "Voice Input"
-    
+
     def makeSettings(self, settingsSizer):
         sHelper = gui.guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
-        
-        speech_labels = [name for code, name in SPEECH_LANGUAGES]
+
+        self.apiKeyText = sHelper.addLabeledControl(
+            "Groq API key:",
+            wx.TextCtrl
+        )
+        self.apiKeyText.SetValue(config.conf.get("voiceInput", {}).get("apiKey", ""))
+
+        speech_choices = [name for code, name in SPEECH_LANGUAGES]
         self.speechLanguageChoice = sHelper.addLabeledControl(
             "Speech recognition language:",
             wx.Choice,
-            choices=speech_labels
+            choices=speech_choices
         )
-        current_speech = config.conf["voiceInput"]["speechLanguage"]
-        speech_idx = 0
-        for idx, (code, name) in enumerate(SPEECH_LANGUAGES):
-            if code == current_speech:
-                speech_idx = idx
-                break
+        cur_speech = config.conf.get("voiceInput", {}).get("speechLanguage", "id-ID")
+        speech_idx = next((i for i, (code, name) in enumerate(SPEECH_LANGUAGES) if code == cur_speech), 0)
         self.speechLanguageChoice.SetSelection(speech_idx)
-        
+
         self.enablePunctuationCb = sHelper.addItem(
-            wx.CheckBox(self, label="Automatically convert spoken punctuation to symbols (e.g. 'comma' -> ',')")
+            wx.CheckBox(self, label="Automatically convert spoken punctuation to symbols (e.g. koma -> ,)")
         )
-        self.enablePunctuationCb.SetValue(config.conf["voiceInput"]["enablePunctuation"])
-        
+        self.enablePunctuationCb.SetValue(config.conf.get("voiceInput", {}).get("enablePunctuation", True))
+
         self.enableTranslationCb = sHelper.addItem(
             wx.CheckBox(self, label="Translate transcription to another language")
         )
-        self.enableTranslationCb.SetValue(config.conf["voiceInput"]["enableTranslation"])
+        self.enableTranslationCb.SetValue(config.conf.get("voiceInput", {}).get("enableTranslation", False))
         self.enableTranslationCb.Bind(wx.EVT_CHECKBOX, self.onToggleTranslation)
-        
-        target_labels = [name for code, name in TARGET_LANGUAGES]
+
+        target_choices = [name for code, name in TARGET_LANGUAGES]
         self.targetLanguageChoice = sHelper.addLabeledControl(
             "Target translation language:",
             wx.Choice,
-            choices=target_labels
+            choices=target_choices
         )
-        current_target = config.conf["voiceInput"]["targetLanguage"]
-        target_idx = 0
-        for idx, (code, name) in enumerate(TARGET_LANGUAGES):
-            if code == current_target:
-                target_idx = idx
-                break
+        cur_target = config.conf.get("voiceInput", {}).get("targetLanguage", "en")
+        target_idx = next((i for i, (code, name) in enumerate(TARGET_LANGUAGES) if code == cur_target), 0)
         self.targetLanguageChoice.SetSelection(target_idx)
-        self.targetLanguageChoice.Enable(config.conf["voiceInput"]["enableTranslation"])
-        
-        self.muteTeamTalkCb = sHelper.addItem(
-            wx.CheckBox(self, label="Auto-toggle TeamTalk microphone transmission while recording (Left Ctrl + Left Shift + Right Ctrl)")
-        )
-        self.muteTeamTalkCb.SetValue(config.conf["voiceInput"]["muteTeamTalk"])
-        
+        self.targetLanguageChoice.Enable(self.enableTranslationCb.GetValue())
+
         self.soundFeedbackCb = sHelper.addItem(
             wx.CheckBox(self, label="Play sound feedback")
         )
-        self.soundFeedbackCb.SetValue(config.conf["voiceInput"]["soundFeedback"])
-        
+        self.soundFeedbackCb.SetValue(config.conf.get("voiceInput", {}).get("soundFeedback", True))
+
         self.voiceFeedbackCb = sHelper.addItem(
             wx.CheckBox(self, label="Announce status messages with speech")
         )
-        self.voiceFeedbackCb.SetValue(config.conf["voiceInput"]["voiceFeedback"])
+        self.voiceFeedbackCb.SetValue(config.conf.get("voiceInput", {}).get("voiceFeedback", True))
 
     def onToggleTranslation(self, evt):
         self.targetLanguageChoice.Enable(self.enableTranslationCb.GetValue())
-        
+
     def onSave(self):
+        config.conf["voiceInput"]["apiKey"] = self.apiKeyText.GetValue().strip()
+
         sel_speech = self.speechLanguageChoice.GetSelection()
         if sel_speech != wx.NOT_FOUND and sel_speech < len(SPEECH_LANGUAGES):
             config.conf["voiceInput"]["speechLanguage"] = SPEECH_LANGUAGES[sel_speech][0]
-            
+
         config.conf["voiceInput"]["enablePunctuation"] = self.enablePunctuationCb.GetValue()
         config.conf["voiceInput"]["enableTranslation"] = self.enableTranslationCb.GetValue()
-        
+
         sel_target = self.targetLanguageChoice.GetSelection()
         if sel_target != wx.NOT_FOUND and sel_target < len(TARGET_LANGUAGES):
             config.conf["voiceInput"]["targetLanguage"] = TARGET_LANGUAGES[sel_target][0]
-            
-        config.conf["voiceInput"]["muteTeamTalk"] = self.muteTeamTalkCb.GetValue()
+
         config.conf["voiceInput"]["soundFeedback"] = self.soundFeedbackCb.GetValue()
         config.conf["voiceInput"]["voiceFeedback"] = self.voiceFeedbackCb.GetValue()

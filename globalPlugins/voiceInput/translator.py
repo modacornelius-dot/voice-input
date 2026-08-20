@@ -3,14 +3,18 @@ import urllib.request
 import urllib.parse
 import urllib.error
 
+
 def translate_to_target(text, source_lang, target_lang):
     if not text or not target_lang:
         return text
     sl = source_lang.split("-")[0]
     if sl == target_lang:
         return text
-    
-    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl={sl}&tl={target_lang}&dt=t&q=" + urllib.parse.quote(text)
+
+    url = (
+        "https://translate.googleapis.com/translate_a/single?client=gtx"
+        f"&sl={sl}&tl={target_lang}&dt=t&q=" + urllib.parse.quote(text)
+    )
     req = urllib.request.Request(
         url,
         headers={
