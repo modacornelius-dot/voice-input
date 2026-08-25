@@ -7,28 +7,48 @@ import urllib.error
 def translate_to_target(text, source_lang, target_lang):
 	if not text or not target_lang:
 		return text
-	sl = source_lang.split("-")[0]
-	if sl == target_lang:
+	sl = source_lang.split("-")[0].lower()
+	tl = target_lang.lower()
+	if sl == tl:
 		return text
 
-	url = (
-		"https://translate.googleapis.com/translate_a/single?client=gtx"
-		f"&sl={sl}&tl={target_lang}&dt=t&q=" + urllib.parse.quote(text)
-	)
-	req = urllib.request.Request(
-		url,
-		headers={
-			"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-		}
-	)
-	with urllib.request.urlopen(req, timeout=10) as response:
-		content = response.read().decode("utf-8")
-		data = json.loads(content)
-		translated_segments = []
-		if isinstance(data, list) and len(data) > 0 and isinstance(data[0], list):
-			for seg in data[0]:
-				if isinstance(seg, list) and len(seg) > 0 and seg[0]:
-					translated_segments.append(seg[0])
-		if translated_segments:
-			return "".join(translated_segments)
+	try:
+		url = (
+			"https://clients5.google.com/translate_a/t?client=dict-chrome-ex"
+			f"&sl={sl}&tl={tl}&q=" + urllib.parse.quote(text)
+		)
+		req = urllib.request.Request(
+			url,
+			headers={
+				"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+			}
+		)
+		with urllib.request.urlopen(req, timeout=8) as response:
+			content = response.read().decode("utf-8")
+			data = json.loads(content)
+			if isinstance(data, list):
+				translated = " ".join(str(s) for s in data if s)
+				if translated:
+					return translated
+			elif isinstance(data, str) and data:
+				return data
+	except Exception:
+		pass
+
+	try:
+		url = f"https://api.mymemory.translated.net/get?q={urllib.parse.quote(text)}&langpair={sl}|{tl}"
+		req = urllib.request.Request(
+			url,
+			headers={
+				"User-Agent": "Mozilla/5.0"
+			}
+		)
+		with urllib.request.urlopen(req, timeout=8) as response:
+			data = json.loads(response.read().decode("utf-8"))
+			translated = data.get("responseData", {}).get("translatedText")
+			if translated:
+				return translated
+	except Exception:
+		pass
+
 	return text
