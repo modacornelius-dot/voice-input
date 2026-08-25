@@ -1,7 +1,7 @@
 # Voice Input for NVDA
 
 * **Author:** CYBER ZEN
-* **Version:** 1.0
+* **Version:** 1.0.2
 * **Speech Engine:** OpenAI Whisper Large v3 (via Groq Cloud API)
 * **Minimum NVDA Version:** 2019.3
 * **Last Tested NVDA Version:** 2026.1
