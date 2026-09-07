@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Input for NVDA Documentation</title>
+<style>
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	line-height: 1.6;
+	color: #24292e;
+	max-width: 860px;
+	margin: 0 auto;
+	padding: 24px;
+}
+h1, h2, h3 {
+	color: #1a1f2c;
+	border-bottom: 1px solid #eaecef;
+	padding-bottom: 0.3em;
+}
+h1 {
+	font-size: 2em;
+}
+h2 {
+	font-size: 1.5em;
+	margin-top: 24px;
+}
+table {
+	border-collapse: collapse;
+	width: 100%;
+	margin: 16px 0;
+}
+th, td {
+	border: 1px solid #dfe2e5;
+	padding: 8px 12px;
+	text-align: left;
+}
+th {
+	background-color: #f6f8fa;
+	font-weight: 600;
+}
+tr:nth-child(even) {
+	background-color: #fdfdfd;
+}
+code, kbd {
+	background-color: #f3f4f6;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-family: Consolas, "Courier New", monospace;
+	font-size: 0.9em;
+}
+kbd {
+	border: 1px solid #d1d5db;
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+ul, ol {
+	padding-left: 24px;
+}
+li {
+	margin-bottom: 6px;
+}
+.meta-info {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 12px 16px;
+	margin-bottom: 20px;
+}
+.meta-info p {
+	margin: 4px 0;
+}
+</style>
+</head>
+<body>
+
+<h1>Voice Input for NVDA</h1>
+
+<div class="meta-info">
+	<p><strong>Author:</strong> CYBER ZEN</p>
+	<p><strong>Version:</strong> 1.0.3</p>
+	<p><strong>Speech Engine:</strong> OpenAI Whisper Large v3 (via Groq Cloud API)</p>
+	<p><strong>Minimum NVDA Version:</strong> 2019.3</p>
+	<p><strong>Last Tested NVDA Version:</strong> 2026.1</p>
+	<p><strong>Compatibility:</strong> Windows 7 / 8 / 10 / 11 (32-bit and 64-bit)</p>
+</div>
+
+<h2>Overview</h2>
+<p><strong>Voice Input</strong> is an NVDA add-on that provides ultra-fast (&lt;0.5s), focus-independent speech-to-text dictation with smart spoken punctuation parsing and real-time multi-language translation directly into any active Windows application.</p>
+
+<h3>Key Accessibility Advantages:</h3>
+<ol>
+	<li><strong>Focus-Preserving Direct Injection:</strong> Injects transcribed text directly into the focused application control via low-level <code>SendInput</code>, without stealing focus or disturbing NVDA review cursors.</li>
+	<li><strong>Screen-Reader-Centric Spoken Punctuation:</strong> Bilingual parser (English &amp; Indonesian) translates spoken commands (e.g. <code>koma</code>, <code>titik</code>, <code>tanda tanya</code>, <code>comma</code>, <code>new line</code>) into proper symbols, complete with automatic capitalization and spacing formatting.</li>
+	<li><strong>Instant Translation:</strong> Speak in your native language and have translated text immediately typed into any chat or document.</li>
+	<li><strong>State-of-the-Art Whisper Engine:</strong> Powered by OpenAI Whisper Large v3 on Groq Cloud LPU hardware for sub-second recognition speed.</li>
+	<li><strong>User Key Management:</strong> Users configure their own free Groq Cloud API key in NVDA Settings or click the built-in "Get free Groq API key..." button to open the console directly. Zero hardcoded developer credentials exist in the source code.</li>
+	<li><strong>One-Click Update Checker:</strong> Integrated "Check for updates..." button in Voice Input Settings automatically checks the latest GitHub releases without leaving NVDA.</li>
+</ol>
+
+<h2>Spoken Punctuation Reference</h2>
+<table>
+	<thead>
+		<tr>
+			<th>Spoken Words (English / Indonesian)</th>
+			<th>Symbol Inserted</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr><td><code>period</code> / <code>full stop</code> / <code>dot</code> / <code>titik</code></td><td><code>.</code></td></tr>
+		<tr><td><code>comma</code> / <code>koma</code></td><td><code>,</code></td></tr>
+		<tr><td><code>question mark</code> / <code>tanda tanya</code></td><td><code>?</code></td></tr>
+		<tr><td><code>exclamation mark</code> / <code>tanda seru</code></td><td><code>!</code></td></tr>
+		<tr><td><code>colon</code> / <code>titik dua</code></td><td><code>:</code></td></tr>
+		<tr><td><code>semicolon</code> / <code>titik koma</code></td><td><code>;</code></td></tr>
+		<tr><td><code>open parenthesis</code> / <code>buka kurung</code></td><td><code>(</code></td></tr>
+		<tr><td><code>close parenthesis</code> / <code>tutup kurung</code></td><td><code>)</code></td></tr>
+		<tr><td><code>open quote</code> / <code>buka petik</code> / <code>kutip dua</code></td><td><code>"</code></td></tr>
+		<tr><td><code>close quote</code> / <code>tutup petik</code></td><td><code>"</code></td></tr>
+		<tr><td><code>single quote</code> / <code>petik satu</code> / <code>kutip satu</code></td><td><code>'</code></td></tr>
+		<tr><td><code>new line</code> / <code>baris baru</code> / <code>paragraf baru</code></td><td><code>\n</code> (Enter)</td></tr>
+		<tr><td><code>slash</code> / <code>garis miring</code></td><td><code>/</code></td></tr>
+		<tr><td><code>backslash</code> / <code>garis miring terbalik</code></td><td><code>\</code></td></tr>
+		<tr><td><code>underscore</code> / <code>garis bawah</code></td><td><code>_</code></td></tr>
+		<tr><td><code>hyphen</code> / <code>dash</code> / <code>minus</code> / <code>strip</code></td><td><code>-</code></td></tr>
+		<tr><td><code>plus</code> / <code>tambah</code></td><td><code>+</code></td></tr>
+		<tr><td><code>equals</code> / <code>sama dengan</code></td><td><code>=</code></td></tr>
+		<tr><td><code>percent</code> / <code>persen</code></td><td><code>%</code></td></tr>
+		<tr><td><code>asterisk</code> / <code>star</code> / <code>bintang</code></td><td><code>*</code></td></tr>
+		<tr><td><code>at sign</code> / <code>at</code> / <code>keong</code></td><td><code>@</code></td></tr>
+	</tbody>
+</table>
+
+<h2>Keyboard Commands</h2>
+<ul>
+	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd>: Start / Stop voice dictation recording.</li>
+</ul>
+<p>You can customize this shortcut at any time via <strong>NVDA Menu -&gt; Preferences -&gt; Input Gestures -&gt; Voice Input</strong>.</p>
+
+<h2>Getting Your Free Groq API Key (1-Minute Setup)</h2>
+<ol>
+	<li>In NVDA, open <strong>Preferences</strong> -&gt; <strong>Settings</strong> -&gt; select <strong>Voice Input</strong> and click <strong>Get free Groq API key...</strong> (or visit <a href="https://console.groq.com/keys" target="_blank">Groq Cloud Console</a>).</li>
+	<li>Sign in with your Google account.</li>
+	<li>Click <strong>Create API Key</strong>, enter any name, and copy your key (starts with <code>gsk_...</code>).</li>
+	<li>Paste your API key into the <strong>Groq API key</strong> field in Voice Input Settings and press <strong>OK</strong>.</li>
+</ol>
+
+<h2>System Requirements</h2>
+<ul>
+	<li>NVDA Screen Reader 2019.3 or later.</li>
+	<li>Working microphone.</li>
+	<li>Active Internet connection.</li>
+</ul>
+
+</body>
+</html>

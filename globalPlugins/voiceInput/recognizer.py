@@ -129,7 +129,7 @@ class SpeechRecognizer:
 			"Authorization": f"Bearer {api_key.strip()}",
 			"Content-Type": f"multipart/form-data; boundary={boundary}",
 			"Content-Length": str(len(body)),
-			"User-Agent": "NVDA-VoiceInput-Addon/1.0.2"
+			"User-Agent": "NVDA-VoiceInput-Addon/1.0.3"
 		}
 
 		req = urllib.request.Request(

@@ -1,3 +1,8 @@
+import json
+import threading
+import urllib.request
+import urllib.error
+import webbrowser
 import wx
 import gui
 import config
@@ -6,6 +11,8 @@ try:
 	from gui.settingsDialogs import SettingsPanel
 except (ImportError, AttributeError):
 	SettingsPanel = gui.SettingsPanel
+
+CURRENT_VERSION = "1.0.3"
 
 SPEECH_LANGUAGES = [
 	("id-ID", "Indonesian (Indonesia)"),
@@ -71,6 +78,11 @@ class VoiceInputSettingsPanel(SettingsPanel):
 		)
 		self.apiKeyText.SetValue(config.conf.get("voiceInput", {}).get("apiKey", ""))
 
+		self.getApiKeyButton = sHelper.addItem(
+			wx.Button(self, label="Get free Groq API key...")
+		)
+		self.getApiKeyButton.Bind(wx.EVT_BUTTON, self.onGetApiKey)
+
 		speech_choices = [name for code, name in SPEECH_LANGUAGES]
 		self.speechLanguageChoice = sHelper.addLabeledControl(
 			"Speech recognition language:",
@@ -112,6 +124,46 @@ class VoiceInputSettingsPanel(SettingsPanel):
 			wx.CheckBox(self, label="Announce status messages with speech")
 		)
 		self.voiceFeedbackCb.SetValue(config.conf.get("voiceInput", {}).get("voiceFeedback", True))
+
+		self.checkForUpdatesButton = sHelper.addItem(
+			wx.Button(self, label="Check for updates...")
+		)
+		self.checkForUpdatesButton.Bind(wx.EVT_BUTTON, self.onCheckForUpdates)
+
+	def onGetApiKey(self, evt):
+		webbrowser.open("https://console.groq.com/keys")
+
+	def onCheckForUpdates(self, evt):
+		threading.Thread(target=self._check_updates_worker, daemon=True).start()
+
+	def _check_updates_worker(self):
+		url = "https://api.github.com/repos/modacornelius-dot/voice-input/releases/latest"
+		req = urllib.request.Request(
+			url,
+			headers={"User-Agent": "NVDA-VoiceInput-Addon/1.0.3"}
+		)
+		try:
+			with urllib.request.urlopen(req, timeout=10) as response:
+				data = json.loads(response.read().decode("utf-8"))
+				latest_tag = data.get("tag_name", "").lstrip("v").strip()
+				release_url = data.get("html_url", "https://github.com/modacornelius-dot/voice-input/releases")
+
+				def _parse_version(v):
+					return [int(x) for x in v.split(".") if x.isdigit()]
+
+				if _parse_version(latest_tag) > _parse_version(CURRENT_VERSION):
+					msg = f"A new version of Voice Input (v{latest_tag}) is available.\n\nWould you like to open the download page?"
+					def _prompt():
+						res = gui.messageBox(msg, "Voice Input Update", wx.YES_NO | wx.ICON_INFORMATION)
+						if res == wx.YES:
+							webbrowser.open(release_url)
+					wx.CallAfter(_prompt)
+				else:
+					msg = f"Voice Input is up to date (version {CURRENT_VERSION})."
+					wx.CallAfter(lambda: gui.messageBox(msg, "Voice Input Update", wx.OK | wx.ICON_INFORMATION))
+		except Exception:
+			msg = "Failed to check for updates. Please check your internet connection."
+			wx.CallAfter(lambda: gui.messageBox(msg, "Voice Input Update", wx.OK | wx.ICON_ERROR))
 
 	def onToggleTranslation(self, evt):
 		self.targetLanguageChoice.Enable(self.enableTranslationCb.GetValue())

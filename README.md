@@ -1,7 +1,7 @@
 # Voice Input for NVDA
 
 * **Author:** CYBER ZEN
-* **Version:** 1.0.2
+* **Version:** 1.0.3
 * **Speech Engine:** OpenAI Whisper Large v3 (via Groq Cloud API)
 * **Minimum NVDA Version:** 2019.3
 * **Last Tested NVDA Version:** 2026.1
@@ -18,7 +18,8 @@
 2. **Screen-Reader-Centric Spoken Punctuation:** Bilingual parser (English & Indonesian) translates spoken commands (e.g. `koma`, `titik`, `tanda tanya`, `comma`, `new line`) into proper symbols, complete with automatic capitalization and spacing formatting.
 3. **Instant Translation:** Speak in your native language and have translated text immediately typed into any chat or document.
 4. **State-of-the-Art Whisper Engine:** Powered by OpenAI Whisper Large v3 on Groq Cloud LPU hardware for sub-second recognition speed.
-5. **User Key Management:** Users configure their own free Groq Cloud API key in NVDA Settings. Zero hardcoded developer credentials exist in the source code.
+5. **User Key Management:** Users configure their own free Groq Cloud API key in NVDA Settings or click the built-in "Get free Groq API key..." button to open the console directly. Zero hardcoded developer credentials exist in the source code.
+6. **One-Click Update Checker:** Integrated "Check for updates..." button in Voice Input Settings automatically checks the latest GitHub releases without leaving NVDA.
 
 ---
 
@@ -60,11 +61,10 @@ You can customize this shortcut at any time via **NVDA Menu -> Preferences -> In
 
 ## Getting Your Free Groq API Key (1-Minute Setup)
 
-1. Visit **[Groq Cloud Console](https://console.groq.com/keys)**.
+1. In NVDA, open **Preferences** -> **Settings** -> select **Voice Input** and click **Get free Groq API key...** (or visit [Groq Cloud Console](https://console.groq.com/keys)).
 2. Sign in with your Google account.
 3. Click **Create API Key**, enter any name, and copy your key (starts with `gsk_...`).
-4. In NVDA, open **Preferences** -> **Settings** -> select **Voice Input**.
-5. Paste your API key into the **Groq API key** field and press **OK**.
+4. Paste your API key into the **Groq API key** field in Voice Input Settings and press **OK**.
 
 ---
 
