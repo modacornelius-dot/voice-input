@@ -9,6 +9,9 @@ import urllib.request
 import urllib.parse
 import urllib.error
 import ctypes
+import addonHandler
+
+addonHandler.initTranslation()
 
 WHISPER_SILENCE_HALLUCINATIONS = {
 	"thank you",
@@ -45,7 +48,7 @@ class SpeechRecognizer:
 		self._winmm.mciSendStringW("close recsound", None, 0, 0)
 		err = self._winmm.mciSendStringW("open new type waveaudio alias recsound", None, 0, 0)
 		if err:
-			raise RuntimeError("Failed to open recording device.")
+			raise RuntimeError(_("Failed to open recording device."))
 
 		err = self._winmm.mciSendStringW(
 			"set recsound time format ms bitspersample 16 channels 1 samplespersec 16000 bytespersec 32000 alignment 2",
@@ -53,12 +56,12 @@ class SpeechRecognizer:
 		)
 		if err:
 			self._winmm.mciSendStringW("close recsound", None, 0, 0)
-			raise RuntimeError("Failed to set audio format.")
+			raise RuntimeError(_("Failed to set audio format."))
 
 		err = self._winmm.mciSendStringW("record recsound", None, 0, 0)
 		if err:
 			self._winmm.mciSendStringW("close recsound", None, 0, 0)
-			raise RuntimeError("Failed to start recording.")
+			raise RuntimeError(_("Failed to start recording."))
 
 		self.is_recording = True
 
@@ -114,12 +117,20 @@ class SpeechRecognizer:
 			pass
 
 		if err_msg:
-			raise ValueError(f"{provider_label} API Error: {err_msg}")
+			raise ValueError(_("{provider_label} API Error: {err_msg}").format(
+				provider_label=provider_label, err_msg=err_msg
+			))
 		if e.code in (401, 403):
-			raise ValueError(f"Invalid {provider_label} API key. Please check your key in Voice Input settings.")
+			raise ValueError(_("Invalid {provider_label} API key. Please check your key in Voice Input settings.").format(
+				provider_label=provider_label
+			))
 		if e.code == 429:
-			raise ValueError(f"{provider_label} rate limit reached. Please try again in a moment.")
-		raise ValueError(f"{provider_label} server error (HTTP {e.code}).")
+			raise ValueError(_("{provider_label} rate limit reached. Please try again in a moment.").format(
+				provider_label=provider_label
+			))
+		raise ValueError(_("{provider_label} server error (HTTP {code}).").format(
+			provider_label=provider_label, code=e.code
+		))
 
 	def _transcribe_openai_compatible(self, url, wav_path, wav_bytes, model, speech_lang, api_key, provider_label):
 		boundary = f"----WebKitFormBoundary{uuid.uuid4().hex}"
@@ -270,17 +281,17 @@ class SpeechRecognizer:
 		api_key = (api_key or "").strip()
 
 		if provider != "custom" and not api_key:
-			raise ValueError("API key is not configured. Please enter your API key in Voice Input settings.")
+			raise ValueError(_("API key is not configured. Please enter your API key in Voice Input settings."))
 
 		if provider == "custom" and not (custom_endpoint or "").strip():
-			raise ValueError("Custom API endpoint URL is not configured in Voice Input settings.")
+			raise ValueError(_("Custom API endpoint URL is not configured in Voice Input settings."))
 
 		if not wav_path or not os.path.exists(wav_path):
-			raise ValueError("Audio recording file not found.")
+			raise ValueError(_("Audio recording file not found."))
 
 		file_size = os.path.getsize(wav_path)
 		if file_size < 1000:
-			raise ValueError("Recording too short.")
+			raise ValueError(_("Recording too short."))
 
 		with open(wav_path, "rb") as f:
 			wav_bytes = f.read()
@@ -309,9 +320,9 @@ class SpeechRecognizer:
 		elif provider == "custom":
 			chosen_model = (model or "whisper-1").strip()
 			text = self._transcribe_openai_compatible(
-				custom_endpoint.strip(), wav_path, wav_bytes, chosen_model, speech_lang, api_key, "Custom"
+				custom_endpoint.strip(), wav_path, wav_bytes, chosen_model, speech_lang, api_key, _("Custom")
 			)
 		else:
-			raise ValueError(f"Unsupported speech provider: {provider}")
+			raise ValueError(_("Unsupported speech provider: {provider}").format(provider=provider))
 
 		return self._clean_hallucination(text, rms)

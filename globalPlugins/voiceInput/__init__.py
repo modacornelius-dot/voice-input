@@ -3,6 +3,7 @@ import threading
 import urllib.error
 
 import api
+import addonHandler
 import globalPluginHandler
 import gui
 import config
@@ -17,6 +18,8 @@ from .punctuation import apply_punctuations
 from .translator import translate_to_target
 from .recognizer import SpeechRecognizer
 
+addonHandler.initTranslation()
+
 config.conf.spec["voiceInput"] = confspec
 
 
@@ -26,7 +29,7 @@ def notify(msg):
 
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-	scriptCategory = "Voice Input"
+	scriptCategory = _("Voice Input")
 
 	def __init__(self):
 		super(GlobalPlugin, self).__init__()
@@ -45,7 +48,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		super(GlobalPlugin, self).terminate()
 
 	@scriptHandler.script(
-		description="Starts or stops voice dictation recording.",
+		description=_("Starts or stops voice dictation recording."),
 		gesture="kb:nvda+alt+v"
 	)
 	def script_toggleDictation(self, gesture):
@@ -56,7 +59,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				self.stop_recording()
 
 	@scriptHandler.script(
-		description="Cancels active voice dictation recording without transcribing.",
+		description=_("Cancels active voice dictation recording without transcribing."),
 		gesture="kb:nvda+alt+shift+v"
 	)
 	def script_cancelDictation(self, gesture):
@@ -64,12 +67,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if self.recognizer.is_recording:
 				self.recognizer.cancel()
 				play_sound("cancel")
-				notify("Recording cancelled.")
+				notify(_("Recording cancelled."))
 			else:
-				notify("No active recording.")
+				notify(_("No active recording."))
 
 	@scriptHandler.script(
-		description="Toggles real-time translation of dictated speech on or off.",
+		description=_("Toggles real-time translation of dictated speech on or off."),
 		gesture="kb:nvda+alt+shift+t"
 	)
 	def script_toggleTranslation(self, gesture):
@@ -78,33 +81,34 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		config.conf["voiceInput"]["enableTranslation"] = new_val
 		if new_val:
 			target_lang = config.conf.get("voiceInput", {}).get("targetLanguage", "en")
-			ui.message(f"Voice Input translation enabled ({target_lang}).")
+			# Translators: target_lang is the language code selected in settings.
+			ui.message(_("Voice Input translation enabled ({target_lang}).").format(target_lang=target_lang))
 		else:
-			ui.message("Voice Input translation disabled.")
+			ui.message(_("Voice Input translation disabled."))
 
 	@scriptHandler.script(
-		description="Copies the last dictated transcription to the clipboard.",
+		description=_("Copies the last dictated transcription to the clipboard."),
 		gesture="kb:nvda+alt+shift+c"
 	)
 	def script_copyLastTranscript(self, gesture):
 		if self.last_transcript:
 			api.copyToClip(self.last_transcript)
-			ui.message("Last transcription copied to clipboard.")
+			ui.message(_("Last transcription copied to clipboard."))
 		else:
-			ui.message("No previous transcription available.")
+			ui.message(_("No previous transcription available."))
 
 	def start_recording(self):
 		try:
 			self.recognizer.start()
 			play_sound("start")
-			notify("Recording started.")
+			notify(_("Recording started."))
 		except Exception as e:
 			play_sound("error")
 			notify(str(e))
 
 	def stop_recording(self):
 		play_sound("stop")
-		notify("Processing...")
+		notify(_("Processing..."))
 		wav_path = self.recognizer.stop()
 		threading.Thread(
 			target=self._process_transcription,
@@ -139,7 +143,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 			if not transcript:
 				play_sound("error")
-				notify("Voice not recognized.")
+				notify(_("Voice not recognized."))
 				return
 
 			if sec.get("enablePunctuation", True):
@@ -155,13 +159,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 		except urllib.error.URLError:
 			play_sound("error")
-			notify("Internet connection error.")
+			notify(_("Internet connection error."))
 		except ValueError as e:
 			play_sound("error")
 			notify(str(e))
 		except Exception as e:
 			play_sound("error")
-			notify(f"Error: {str(e)}")
+			notify(_("Error: {error}").format(error=str(e)))
 		finally:
 			try:
 				if os.path.exists(wav_path):

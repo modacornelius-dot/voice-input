@@ -72,6 +72,7 @@ You can customize any shortcut at any time via **NVDA Menu -> Preferences -> Inp
 1. In NVDA, open **Preferences** -> **Settings** -> select **Voice Input**.
 2. Choose your preferred **Speech recognition provider** (Groq Cloud, Google Gemini, OpenAI, Deepgram, or Custom OpenAI-Compatible API) and **Speech model**.
 3. Click **Get API key...** to open the provider's console, create a key, paste it into the **API key** field, and press **OK**.
+   * Groq Cloud and Google Gemini require an API key even when using a free tier.
    * For **Custom OpenAI-Compatible API**, enter your endpoint URL (e.g. `https://api.fireworks.ai/inference/v1/audio/transcriptions` or `http://localhost:8000/v1/audio/transcriptions`) and custom model name.
 
 ---
@@ -92,3 +93,26 @@ Voice Input is completely free and open-source. If this add-on helps your daily 
 * NVDA Screen Reader 2019.3 or later.
 * Working microphone.
 * Active Internet connection (or local OpenAI-compatible Whisper server).
+
+## Translating the add-on
+
+The interface uses NVDA's gettext translation system. Open
+`locale/uk/LC_MESSAGES/nvda.po` in Poedit to translate into Ukrainian, or
+use `locale/voiceInput.pot` to create a catalog for another language.
+Keep named placeholders (such as `{version}`) and keyboard mnemonics (`&`)
+in the translated messages. Save the catalog and compile it as `nvda.mo`
+in the same `locale/<language>/LC_MESSAGES/` folder. NVDA uses the current
+interface language and falls back to English for untranslated messages.
+
+Translate the add-on name and description in `locale/<language>/manifest.ini`
+(see the Ukrainian localization). For the help file, translate `doc/en/readme.html`
+and save it under `doc/<language>/readme.html`.
+
+To update the gettext template and merge the Ukrainian catalog from the
+repository root, run the following commands with GNU gettext:
+
+```powershell
+xgettext --language=Python --from-code=UTF-8 --keyword=_ --add-comments=Translators: --package-name=voiceInput --package-version=1.0.4 --copyright-holder="CYBER ZEN" --output=locale/voiceInput.pot globalPlugins/voiceInput/__init__.py globalPlugins/voiceInput/settings.py globalPlugins/voiceInput/recognizer.py globalPlugins/voiceInput/donate.py
+msgmerge --update --backup=none locale/uk/LC_MESSAGES/nvda.po locale/voiceInput.pot
+msgfmt --check-format --output-file=locale/uk/LC_MESSAGES/nvda.mo locale/uk/LC_MESSAGES/nvda.po
+```

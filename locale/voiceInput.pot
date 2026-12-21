@@ -1,0 +1,485 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR CYBER ZEN
+# This file is distributed under the same license as the voiceInput package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: voiceInput 1.0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 16:20+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: globalPlugins/voiceInput/__init__.py:32
+#: globalPlugins/voiceInput/settings.py:138
+msgid "Voice Input"
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:51
+msgid "Starts or stops voice dictation recording."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:62
+msgid "Cancels active voice dictation recording without transcribing."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:70
+msgid "Recording cancelled."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:72
+msgid "No active recording."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:75
+msgid "Toggles real-time translation of dictated speech on or off."
+msgstr ""
+
+#. Translators: target_lang is the language code selected in settings.
+#: globalPlugins/voiceInput/__init__.py:85
+#, python-brace-format
+msgid "Voice Input translation enabled ({target_lang})."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:87
+msgid "Voice Input translation disabled."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:90
+msgid "Copies the last dictated transcription to the clipboard."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:96
+msgid "Last transcription copied to clipboard."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:98
+msgid "No previous transcription available."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:104
+msgid "Recording started."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:111
+msgid "Processing..."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:146
+msgid "Voice not recognized."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:162
+msgid "Internet connection error."
+msgstr ""
+
+#: globalPlugins/voiceInput/__init__.py:168
+#, python-brace-format
+msgid "Error: {error}"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:23
+msgid "Groq Cloud (Free tier available, API key required)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:24
+msgid "Google Gemini (Free tier available, API key required)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:25
+msgid "OpenAI (Whisper / GPT-4o Transcribe)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:26
+msgid "Deepgram (Nova-3 / Nova-2)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:27
+msgid "Custom OpenAI-Compatible API"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:32
+msgid "Whisper Large v3 Turbo (Fastest)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:33
+msgid "Whisper Large v3 (Highest Accuracy)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:36
+msgid "Gemini 2.5 Flash (Recommended)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:37
+msgid "Gemini 2.0 Flash"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:40
+msgid "GPT-4o Mini Transcribe"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:41
+msgid "GPT-4o Transcribe"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:42
+msgid "Whisper 1"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:45
+msgid "Nova-3 (Latest)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:46
+msgid "Nova-2"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:68
+msgid "Auto-detect"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:69
+msgid "Indonesian (Indonesia)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:70
+msgid "English (United States)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:71
+msgid "English (United Kingdom)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:72
+msgid "Arabic (Saudi Arabia)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:73
+#: globalPlugins/voiceInput/settings.py:92
+msgid "Chinese (Simplified)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:74
+msgid "French (France)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:75
+msgid "German (Germany)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:76
+msgid "Italian (Italy)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:77
+msgid "Japanese (Japan)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:78
+msgid "Korean (South Korea)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:79
+msgid "Portuguese (Brazil)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:80
+msgid "Russian (Russia)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:81
+msgid "Spanish (Spain)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:82
+msgid "Thai (Thailand)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:83
+msgid "Turkish (Turkey)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:84
+msgid "Vietnamese (Vietnam)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:85
+msgid "Ukrainian (Ukraine)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:89
+msgid "English"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:90
+msgid "Indonesian"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:91
+msgid "Arabic"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:93
+msgid "Dutch"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:94
+msgid "French"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:95
+msgid "German"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:96
+msgid "Italian"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:97
+msgid "Japanese"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:98
+msgid "Javanese"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:99
+msgid "Korean"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:100
+msgid "Malay"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:101
+msgid "Portuguese"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:102
+msgid "Russian"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:103
+msgid "Spanish"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:104
+msgid "Sundanese"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:105
+msgid "Thai"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:106
+msgid "Turkish"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:107
+msgid "Vietnamese"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:108
+msgid "Ukrainian"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:154
+msgid "Speech recognition provider:"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:163
+msgid "Speech model:"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:169
+msgid "API key:"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:175
+msgid "Get API key..."
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:180
+msgid "Custom API endpoint URL (Custom provider only):"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:186
+msgid "Custom model name (Custom provider only):"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:195
+msgid "Speech recognition language:"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:205
+msgid "Automatically convert spoken punctuation to symbols (English and Indonesian only)"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:210
+msgid "Translate transcription to another language"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:217
+msgid "Target translation language:"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:227
+msgid "Play sound feedback"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:232
+msgid "Announce status messages with speech"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:237
+msgid "Check for updates..."
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:242
+msgid "Support / Donate..."
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:252
+msgid "Defined in Custom model name"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:301
+#, python-brace-format
+msgid ""
+"A new version of Voice Input (v{latest_tag}) is available.\n"
+"\n"
+"Would you like to open the download page?"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:303
+#: globalPlugins/voiceInput/settings.py:309
+#: globalPlugins/voiceInput/settings.py:312
+msgid "Voice Input Update"
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:308
+#, python-brace-format
+msgid "Voice Input is up to date (version {version})."
+msgstr ""
+
+#: globalPlugins/voiceInput/settings.py:311
+msgid "Failed to check for updates. Please check your internet connection."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:51
+msgid "Failed to open recording device."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:59
+msgid "Failed to set audio format."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:64
+msgid "Failed to start recording."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:120
+#, python-brace-format
+msgid "{provider_label} API Error: {err_msg}"
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:124
+#, python-brace-format
+msgid ""
+"Invalid {provider_label} API key. Please check your key in Voice Input "
+"settings."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:128
+#, python-brace-format
+msgid "{provider_label} rate limit reached. Please try again in a moment."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:131
+#, python-brace-format
+msgid "{provider_label} server error (HTTP {code})."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:284
+msgid ""
+"API key is not configured. Please enter your API key in Voice Input settings."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:287
+msgid "Custom API endpoint URL is not configured in Voice Input settings."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:290
+msgid "Audio recording file not found."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:294
+msgid "Recording too short."
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:323
+msgid "Custom"
+msgstr ""
+
+#: globalPlugins/voiceInput/recognizer.py:326
+#, python-brace-format
+msgid "Unsupported speech provider: {provider}"
+msgstr ""
+
+#: globalPlugins/voiceInput/donate.py:21
+msgid "&Message"
+msgstr ""
+
+#: globalPlugins/voiceInput/donate.py:35
+msgid "&Donate Worldwide (PayPal / Card / Google Pay / Local)"
+msgstr ""
+
+#: globalPlugins/voiceInput/donate.py:40
+msgid "Copy Donation &Link"
+msgstr ""
+
+#: globalPlugins/voiceInput/donate.py:44
+msgid "&Close"
+msgstr ""
+
+#: globalPlugins/voiceInput/donate.py:57
+msgid "Donation page opened in your browser. Thank you for your support!"
+msgstr ""
+
+#: globalPlugins/voiceInput/donate.py:64
+msgid ""
+"Donation link copied to clipboard. Thank you for supporting Voice Input!"
+msgstr ""
+
+#: globalPlugins/voiceInput/donate.py:80
+msgid "Support the Future of Voice Input"
+msgstr ""
+
+#: globalPlugins/voiceInput/donate.py:83
+#, python-brace-format
+msgid ""
+"Thank you for using Voice Input for NVDA!\n"
+"\n"
+"Voice Input is a free, open-source accessibility add-on built to make speech-"
+"to-text dictation and real-time translation fast and effortless for screen "
+"reader users worldwide.\n"
+"\n"
+"In version 1.0.4, Voice Input now supports multiple AI speech providers "
+"(Groq, Google Gemini, OpenAI, Deepgram, and any Custom OpenAI-compatible "
+"API), auto language detection, and new quick shortcuts.\n"
+"\n"
+"If Voice Input helps your daily work or studies, please consider supporting "
+"its continued development with a small donation via SociaBuzz (supports "
+"PayPal, Visa/Mastercard, Google Pay, Apple Pay, and Indonesian e-wallets).\n"
+"\n"
+"Donation link: {donation_url}\n"
+"\n"
+"Every contribution—no matter how small—is deeply appreciated!"
+msgstr ""
