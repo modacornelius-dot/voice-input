@@ -81,6 +81,9 @@ You can customize any shortcut at any time via **NVDA Menu -> Preferences -> Inp
 Voice Input is completely free and open-source. If this add-on helps your daily work or studies, consider supporting ongoing development:
 
 * **Donate Worldwide (PayPal, Visa/Mastercard, Google Pay, Apple Pay, & Local E-Wallets):** [https://sociabuzz.com/corneliusmoda/tribe](https://sociabuzz.com/corneliusmoda/tribe)
+* **Direct Contact (for donations or inquiries):**
+  * **WhatsApp:** [+62 896-2603-0498](https://wa.me/6289626030498)
+  * **Email:** [modacornelius@gmail.com](mailto:modacornelius@gmail.com)
 
 ---
 
