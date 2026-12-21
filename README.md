@@ -1,25 +1,30 @@
 # Voice Input for NVDA
 
 * **Author:** CYBER ZEN
-* **Version:** 1.0.3
-* **Speech Engine:** OpenAI Whisper Large v3 (via Groq Cloud API)
+* **Version:** 1.0.4
+* **Supported Speech Providers:** Groq Cloud, Google Gemini, OpenAI, Deepgram, and any Custom OpenAI-Compatible API
 * **Minimum NVDA Version:** 2019.3
-* **Last Tested NVDA Version:** 2026.1
+* **Last Tested NVDA Version:** 2026.2
 * **Compatibility:** Windows 7 / 8 / 10 / 11 (32-bit and 64-bit)
 
 ---
 
 ## Overview
 
-**Voice Input** is an NVDA add-on that provides ultra-fast (<0.5s), focus-independent speech-to-text dictation with smart spoken punctuation parsing and real-time multi-language translation directly into any active Windows application.
+**Voice Input** is an NVDA add-on that provides ultra-fast, focus-independent speech-to-text dictation with smart spoken punctuation parsing and real-time multi-language translation directly into any active Windows application.
+
+### What's New in v1.0.4:
+* **Multi-Provider API Support:** No longer limited to Groq! Use **Groq Cloud** (`whisper-large-v3-turbo` / `whisper-large-v3`), **Google Gemini** (`gemini-2.5-flash` / `gemini-2.0-flash`), **OpenAI** (`gpt-4o-mini-transcribe` / `gpt-4o-transcribe` / `whisper-1`), **Deepgram** (`nova-3` / `nova-2`), or **any Custom OpenAI-compatible API** (Together AI, Fireworks, Mistral, local Faster-Whisper, etc.).
+* **Auto-Detect Speech Language:** Dictate naturally in any language without switching language settings manually.
+* **New Quick Shortcuts:** Cancel active recording (`NVDA+Alt+Shift+V`), toggle real-time translation (`NVDA+Alt+Shift+T`), and copy the last transcription to clipboard (`NVDA+Alt+Shift+C`).
+* **English Punctuation & Error Fixes:** Fixed a bug where the English word `at` was replaced with `@`, and improved API error reporting so provider error details are announced clearly.
 
 ### Key Accessibility Advantages:
 1. **Focus-Preserving Direct Injection:** Injects transcribed text directly into the focused application control via low-level `SendInput`, without stealing focus or disturbing NVDA review cursors.
 2. **Screen-Reader-Centric Spoken Punctuation:** Bilingual parser (English & Indonesian) translates spoken commands (e.g. `koma`, `titik`, `tanda tanya`, `comma`, `new line`) into proper symbols, complete with automatic capitalization and spacing formatting.
 3. **Instant Translation:** Speak in your native language and have translated text immediately typed into any chat or document.
-4. **State-of-the-Art Whisper Engine:** Powered by OpenAI Whisper Large v3 on Groq Cloud LPU hardware for sub-second recognition speed.
-5. **User Key Management:** Users configure their own free Groq Cloud API key in NVDA Settings or click the built-in "Get free Groq API key..." button to open the console directly. Zero hardcoded developer credentials exist in the source code.
-6. **One-Click Update Checker:** Integrated "Check for updates..." button in Voice Input Settings automatically checks the latest GitHub releases without leaving NVDA.
+4. **Flexible AI Provider & Model Selection:** Switch providers and models anytime in NVDA Settings while keeping each provider's API key saved separately.
+5. **One-Click Update Checker:** Integrated "Check for updates..." button in Voice Input Settings automatically checks the latest GitHub releases without leaving NVDA.
 
 ---
 
@@ -27,7 +32,7 @@
 
 | Spoken Words (English / Indonesian) | Symbol Inserted |
 | :--- | :---: |
-| `period` / `full stop` / `dot` / `titik` | `.` |
+| `period` / `full stop` / `titik` | `.` |
 | `comma` / `koma` | `,` |
 | `question mark` / `tanda tanya` | `?` |
 | `exclamation mark` / `tanda seru` | `!` |
@@ -46,25 +51,36 @@
 | `plus` / `tambah` | `+` |
 | `equals` / `sama dengan` | `=` |
 | `percent` / `persen` | `%` |
-| `asterisk` / `star` / `bintang` | `*` |
-| `at sign` / `at` / `keong` | `@` |
+| `asterisk` / `bintang` | `*` |
+| `at sign` / `tanda at` / `keong` | `@` |
 
 ---
 
 ## Keyboard Commands
 
 * **`NVDA + Alt + V`**: Start / Stop voice dictation recording.
+* **`NVDA + Alt + Shift + V`**: Cancel active recording without transcribing.
+* **`NVDA + Alt + Shift + T`**: Toggle real-time translation on or off.
+* **`NVDA + Alt + Shift + C`**: Copy the last dictated transcription to the clipboard.
 
-You can customize this shortcut at any time via **NVDA Menu -> Preferences -> Input Gestures -> Voice Input**.
+You can customize any shortcut at any time via **NVDA Menu -> Preferences -> Input Gestures -> Voice Input**.
 
 ---
 
-## Getting Your Free Groq API Key (1-Minute Setup)
+## Quick Setup (1-Minute Configuration)
 
-1. In NVDA, open **Preferences** -> **Settings** -> select **Voice Input** and click **Get free Groq API key...** (or visit [Groq Cloud Console](https://console.groq.com/keys)).
-2. Sign in with your Google account.
-3. Click **Create API Key**, enter any name, and copy your key (starts with `gsk_...`).
-4. Paste your API key into the **Groq API key** field in Voice Input Settings and press **OK**.
+1. In NVDA, open **Preferences** -> **Settings** -> select **Voice Input**.
+2. Choose your preferred **Speech recognition provider** (Groq Cloud, Google Gemini, OpenAI, Deepgram, or Custom OpenAI-Compatible API) and **Speech model**.
+3. Click **Get API key...** to open the provider's console, create a key, paste it into the **API key** field, and press **OK**.
+   * For **Custom OpenAI-Compatible API**, enter your endpoint URL (e.g. `https://api.fireworks.ai/inference/v1/audio/transcriptions` or `http://localhost:8000/v1/audio/transcriptions`) and custom model name.
+
+---
+
+## Support & Donations
+
+Voice Input is completely free and open-source. If this add-on helps your daily work or studies, consider supporting ongoing development:
+
+* **Donate Worldwide (PayPal, Visa/Mastercard, Google Pay, Apple Pay, & Local E-Wallets):** [https://sociabuzz.com/corneliusmoda/tribe](https://sociabuzz.com/corneliusmoda/tribe)
 
 ---
 
@@ -72,4 +88,4 @@ You can customize this shortcut at any time via **NVDA Menu -> Preferences -> In
 
 * NVDA Screen Reader 2019.3 or later.
 * Working microphone.
-* Active Internet connection.
+* Active Internet connection (or local OpenAI-compatible Whisper server).

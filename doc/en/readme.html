@@ -77,25 +77,23 @@ li {
 
 <div class="meta-info">
 	<p><strong>Author:</strong> CYBER ZEN</p>
-	<p><strong>Version:</strong> 1.0.3</p>
-	<p><strong>Speech Engine:</strong> OpenAI Whisper Large v3 (via Groq Cloud API)</p>
+	<p><strong>Version:</strong> 1.0.4</p>
+	<p><strong>Supported Speech Providers:</strong> Groq Cloud, Google Gemini, OpenAI, Deepgram, and Custom OpenAI-Compatible APIs</p>
 	<p><strong>Minimum NVDA Version:</strong> 2019.3</p>
-	<p><strong>Last Tested NVDA Version:</strong> 2026.1</p>
+	<p><strong>Last Tested NVDA Version:</strong> 2026.2</p>
 	<p><strong>Compatibility:</strong> Windows 7 / 8 / 10 / 11 (32-bit and 64-bit)</p>
 </div>
 
 <h2>Overview</h2>
-<p><strong>Voice Input</strong> is an NVDA add-on that provides ultra-fast (&lt;0.5s), focus-independent speech-to-text dictation with smart spoken punctuation parsing and real-time multi-language translation directly into any active Windows application.</p>
+<p><strong>Voice Input</strong> is an NVDA add-on that provides ultra-fast, focus-independent speech-to-text dictation with smart spoken punctuation parsing and real-time multi-language translation directly into any active Windows application.</p>
 
-<h3>Key Accessibility Advantages:</h3>
-<ol>
-	<li><strong>Focus-Preserving Direct Injection:</strong> Injects transcribed text directly into the focused application control via low-level <code>SendInput</code>, without stealing focus or disturbing NVDA review cursors.</li>
-	<li><strong>Screen-Reader-Centric Spoken Punctuation:</strong> Bilingual parser (English &amp; Indonesian) translates spoken commands (e.g. <code>koma</code>, <code>titik</code>, <code>tanda tanya</code>, <code>comma</code>, <code>new line</code>) into proper symbols, complete with automatic capitalization and spacing formatting.</li>
-	<li><strong>Instant Translation:</strong> Speak in your native language and have translated text immediately typed into any chat or document.</li>
-	<li><strong>State-of-the-Art Whisper Engine:</strong> Powered by OpenAI Whisper Large v3 on Groq Cloud LPU hardware for sub-second recognition speed.</li>
-	<li><strong>User Key Management:</strong> Users configure their own free Groq Cloud API key in NVDA Settings or click the built-in "Get free Groq API key..." button to open the console directly. Zero hardcoded developer credentials exist in the source code.</li>
-	<li><strong>One-Click Update Checker:</strong> Integrated "Check for updates..." button in Voice Input Settings automatically checks the latest GitHub releases without leaving NVDA.</li>
-</ol>
+<h3>What's New in v1.0.4:</h3>
+<ul>
+	<li><strong>Multi-Provider API Support:</strong> Choose between Groq Cloud (<code>whisper-large-v3-turbo</code> / <code>whisper-large-v3</code>), Google Gemini (<code>gemini-2.5-flash</code> / <code>gemini-2.0-flash</code>), OpenAI (<code>gpt-4o-mini-transcribe</code> / <code>gpt-4o-transcribe</code> / <code>whisper-1</code>), Deepgram (<code>nova-3</code> / <code>nova-2</code>), or any Custom OpenAI-compatible API endpoint.</li>
+	<li><strong>Auto-Detect Speech Language:</strong> Dictate naturally in any language without manually switching language settings.</li>
+	<li><strong>New Quick Shortcuts:</strong> Cancel active recording (<kbd>NVDA</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>), toggle translation (<kbd>NVDA</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>), and copy the last transcription (<kbd>NVDA</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>).</li>
+	<li><strong>English Punctuation &amp; Error Reporting Fixes:</strong> Fixed the bug where the English word <code>at</code> was converted into <code>@</code>, and improved provider API error messages.</li>
+</ul>
 
 <h2>Spoken Punctuation Reference</h2>
 <table>
@@ -106,7 +104,7 @@ li {
 		</tr>
 	</thead>
 	<tbody>
-		<tr><td><code>period</code> / <code>full stop</code> / <code>dot</code> / <code>titik</code></td><td><code>.</code></td></tr>
+		<tr><td><code>period</code> / <code>full stop</code> / <code>titik</code></td><td><code>.</code></td></tr>
 		<tr><td><code>comma</code> / <code>koma</code></td><td><code>,</code></td></tr>
 		<tr><td><code>question mark</code> / <code>tanda tanya</code></td><td><code>?</code></td></tr>
 		<tr><td><code>exclamation mark</code> / <code>tanda seru</code></td><td><code>!</code></td></tr>
@@ -125,30 +123,35 @@ li {
 		<tr><td><code>plus</code> / <code>tambah</code></td><td><code>+</code></td></tr>
 		<tr><td><code>equals</code> / <code>sama dengan</code></td><td><code>=</code></td></tr>
 		<tr><td><code>percent</code> / <code>persen</code></td><td><code>%</code></td></tr>
-		<tr><td><code>asterisk</code> / <code>star</code> / <code>bintang</code></td><td><code>*</code></td></tr>
-		<tr><td><code>at sign</code> / <code>at</code> / <code>keong</code></td><td><code>@</code></td></tr>
+		<tr><td><code>asterisk</code> / <code>bintang</code></td><td><code>*</code></td></tr>
+		<tr><td><code>at sign</code> / <code>tanda at</code> / <code>keong</code></td><td><code>@</code></td></tr>
 	</tbody>
 </table>
 
 <h2>Keyboard Commands</h2>
 <ul>
 	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd>: Start / Stop voice dictation recording.</li>
+	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>: Cancel active voice recording without transcribing.</li>
+	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd>: Toggle real-time translation on or off.</li>
+	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>: Copy the last dictated transcription to the clipboard.</li>
 </ul>
-<p>You can customize this shortcut at any time via <strong>NVDA Menu -&gt; Preferences -&gt; Input Gestures -&gt; Voice Input</strong>.</p>
+<p>You can customize any shortcut at any time via <strong>NVDA Menu -&gt; Preferences -&gt; Input Gestures -&gt; Voice Input</strong>.</p>
 
-<h2>Getting Your Free Groq API Key (1-Minute Setup)</h2>
+<h2>Quick Setup</h2>
 <ol>
-	<li>In NVDA, open <strong>Preferences</strong> -&gt; <strong>Settings</strong> -&gt; select <strong>Voice Input</strong> and click <strong>Get free Groq API key...</strong> (or visit <a href="https://console.groq.com/keys" target="_blank">Groq Cloud Console</a>).</li>
-	<li>Sign in with your Google account.</li>
-	<li>Click <strong>Create API Key</strong>, enter any name, and copy your key (starts with <code>gsk_...</code>).</li>
-	<li>Paste your API key into the <strong>Groq API key</strong> field in Voice Input Settings and press <strong>OK</strong>.</li>
+	<li>In NVDA, open <strong>Preferences</strong> -&gt; <strong>Settings</strong> -&gt; select <strong>Voice Input</strong>.</li>
+	<li>Select your preferred <strong>Speech recognition provider</strong> (Groq Cloud, Google Gemini, OpenAI, Deepgram, or Custom OpenAI-Compatible API) and <strong>Speech model</strong>.</li>
+	<li>Click <strong>Get API key...</strong> to open the provider console, create a key, paste it into the <strong>API key</strong> field, and press <strong>OK</strong>.</li>
 </ol>
+
+<h2>Support &amp; Donations</h2>
+<p>Voice Input is free and open-source. If it helps your daily work or studies, you can support ongoing development via <a href="https://sociabuzz.com/corneliusmoda/tribe" target="_blank">SociaBuzz (PayPal, Card, Google Pay, Apple Pay, and Indonesian e-wallets)</a>.</p>
 
 <h2>System Requirements</h2>
 <ul>
 	<li>NVDA Screen Reader 2019.3 or later.</li>
 	<li>Working microphone.</li>
-	<li>Active Internet connection.</li>
+	<li>Active Internet connection (or local OpenAI-compatible Whisper server).</li>
 </ul>
 
 </body>

@@ -2,6 +2,7 @@ import os
 import json
 import uuid
 import math
+import base64
 import struct
 import tempfile
 import urllib.request
@@ -10,29 +11,27 @@ import urllib.error
 import ctypes
 
 WHISPER_SILENCE_HALLUCINATIONS = {
-	"thank you.",
 	"thank you",
-	"thank you!",
-	"thank you very much.",
-	"thanks for watching.",
-	"thanks for watching!",
+	"thank you very much",
 	"thanks for watching",
-	"thanks for listening.",
 	"thanks for listening",
-	"terima kasih.",
 	"terima kasih",
-	"terima kasih sudah menonton.",
-	"terima kasih telah menonton.",
+	"terima kasih sudah menonton",
+	"terima kasih telah menonton",
 	"subtitles by",
 	"subtitles by the amara.org community",
 	"you",
-	"bye.",
 	"bye"
 }
+
+USER_AGENT = "NVDA-VoiceInput-Addon/1.0.4"
 
 
 class SpeechRecognizer:
 	GROQ_API_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
+	OPENAI_API_URL = "https://api.openai.com/v1/audio/transcriptions"
+	GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+	DEEPGRAM_API_URL = "https://api.deepgram.com/v1/listen"
 
 	def __init__(self):
 		self._winmm = ctypes.windll.winmm
@@ -73,6 +72,17 @@ class SpeechRecognizer:
 		self._winmm.mciSendStringW("close recsound", None, 0, 0)
 		return wav_path
 
+	def cancel(self):
+		self.is_recording = False
+		wav_path = self.current_wav_path
+		self.current_wav_path = None
+		self._winmm.mciSendStringW("close recsound", None, 0, 0)
+		if wav_path and os.path.exists(wav_path):
+			try:
+				os.remove(wav_path)
+			except Exception:
+				pass
+
 	def _calculate_rms(self, pcm_data):
 		if len(pcm_data) < 2:
 			return 0
@@ -81,9 +91,189 @@ class SpeechRecognizer:
 		sum_squares = sum(s * s for s in shorts)
 		return math.sqrt(sum_squares / count) if count > 0 else 0
 
-	def transcribe(self, wav_path, speech_lang="id-ID", api_key=""):
-		if not api_key or not api_key.strip():
-			raise ValueError("Groq API key is not configured. Please enter your free API key in Voice Input settings.")
+	def _clean_hallucination(self, text, rms):
+		cleaned_check = text.lower().strip(" .!?,;:")
+		if cleaned_check in WHISPER_SILENCE_HALLUCINATIONS and rms < 800:
+			return ""
+		return text
+
+	def _parse_http_error(self, e, provider_label):
+		err_msg = ""
+		try:
+			error_body = e.read().decode("utf-8", errors="replace")
+			err_json = json.loads(error_body)
+			if isinstance(err_json.get("error"), dict):
+				err_msg = err_json["error"].get("message", "")
+			elif isinstance(err_json.get("error"), str):
+				err_msg = err_json["error"]
+			elif isinstance(err_json.get("err_msg"), str):
+				err_msg = err_json["err_msg"]
+			elif isinstance(err_json.get("message"), str):
+				err_msg = err_json["message"]
+		except Exception:
+			pass
+
+		if err_msg:
+			raise ValueError(f"{provider_label} API Error: {err_msg}")
+		if e.code in (401, 403):
+			raise ValueError(f"Invalid {provider_label} API key. Please check your key in Voice Input settings.")
+		if e.code == 429:
+			raise ValueError(f"{provider_label} rate limit reached. Please try again in a moment.")
+		raise ValueError(f"{provider_label} server error (HTTP {e.code}).")
+
+	def _transcribe_openai_compatible(self, url, wav_path, wav_bytes, model, speech_lang, api_key, provider_label):
+		boundary = f"----WebKitFormBoundary{uuid.uuid4().hex}"
+		body = bytearray()
+
+		def add_field(name, value):
+			body.extend(f"--{boundary}\r\n".encode("utf-8"))
+			body.extend(f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode("utf-8"))
+			body.extend(f"{value}\r\n".encode("utf-8"))
+
+		add_field("model", model)
+		if speech_lang and speech_lang != "auto":
+			lang_code = speech_lang.split("-")[0].lower()
+			add_field("language", lang_code)
+		add_field("response_format", "json")
+		add_field("temperature", "0.0")
+
+		filename = os.path.basename(wav_path)
+		body.extend(f"--{boundary}\r\n".encode("utf-8"))
+		body.extend(
+			f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'.encode("utf-8")
+		)
+		body.extend(b"Content-Type: audio/wav\r\n\r\n")
+		body.extend(wav_bytes)
+		body.extend(b"\r\n")
+		body.extend(f"--{boundary}--\r\n".encode("utf-8"))
+
+		headers = {
+			"Content-Type": f"multipart/form-data; boundary={boundary}",
+			"Content-Length": str(len(body)),
+			"User-Agent": USER_AGENT
+		}
+		if api_key:
+			headers["Authorization"] = f"Bearer {api_key}"
+
+		req = urllib.request.Request(url, data=bytes(body), headers=headers, method="POST")
+		try:
+			with urllib.request.urlopen(req, timeout=25) as response:
+				data = json.loads(response.read().decode("utf-8"))
+				return data.get("text", "").strip()
+		except urllib.error.HTTPError as e:
+			self._parse_http_error(e, provider_label)
+
+	def _transcribe_gemini(self, wav_bytes, model, speech_lang, api_key):
+		audio_b64 = base64.b64encode(wav_bytes).decode("ascii")
+		if speech_lang and speech_lang != "auto":
+			prompt = (
+				f"Transcribe the spoken audio verbatim in language code '{speech_lang}'. "
+				"Return ONLY the exact transcribed text with no explanations, quotes, or commentary. "
+				"If there is no speech, return an empty string."
+			)
+		else:
+			prompt = (
+				"Transcribe the spoken audio verbatim in the exact language spoken. "
+				"Return ONLY the exact transcribed text with no explanations, quotes, or commentary. "
+				"If there is no speech, return an empty string."
+			)
+
+		payload = {
+			"contents": [
+				{
+					"parts": [
+						{"text": prompt},
+						{
+							"inline_data": {
+								"mime_type": "audio/wav",
+								"data": audio_b64
+							}
+						}
+					]
+				}
+			],
+			"generationConfig": {
+				"temperature": 0.0
+			}
+		}
+
+		encoded = json.dumps(payload).encode("utf-8")
+		safe_model = urllib.parse.quote(model, safe="")
+		url = f"{self.GEMINI_API_BASE}/{safe_model}:generateContent?key={urllib.parse.quote(api_key, safe='')}"
+		req = urllib.request.Request(
+			url,
+			data=encoded,
+			headers={
+				"Content-Type": "application/json",
+				"User-Agent": USER_AGENT
+			},
+			method="POST"
+		)
+
+		try:
+			with urllib.request.urlopen(req, timeout=25) as response:
+				data = json.loads(response.read().decode("utf-8"))
+				candidates = data.get("candidates", [])
+				if not candidates:
+					return ""
+				parts = candidates[0].get("content", {}).get("parts", [])
+				texts = [p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text")]
+				return " ".join(texts).strip()
+		except urllib.error.HTTPError as e:
+			self._parse_http_error(e, "Gemini")
+
+	def _transcribe_deepgram(self, wav_bytes, model, speech_lang, api_key):
+		params = {
+			"model": model,
+			"smart_format": "true"
+		}
+		if speech_lang and speech_lang != "auto":
+			params["language"] = speech_lang.split("-")[0].lower()
+		else:
+			params["detect_language"] = "true"
+
+		url = f"{self.DEEPGRAM_API_URL}?{urllib.parse.urlencode(params)}"
+		req = urllib.request.Request(
+			url,
+			data=wav_bytes,
+			headers={
+				"Authorization": f"Token {api_key}",
+				"Content-Type": "audio/wav",
+				"User-Agent": USER_AGENT
+			},
+			method="POST"
+		)
+
+		try:
+			with urllib.request.urlopen(req, timeout=25) as response:
+				data = json.loads(response.read().decode("utf-8"))
+				channels = data.get("results", {}).get("channels", [])
+				if not channels:
+					return ""
+				alternatives = channels[0].get("alternatives", [])
+				if not alternatives:
+					return ""
+				return alternatives[0].get("transcript", "").strip()
+		except urllib.error.HTTPError as e:
+			self._parse_http_error(e, "Deepgram")
+
+	def transcribe(
+		self,
+		wav_path,
+		speech_lang="id-ID",
+		api_key="",
+		provider="groq",
+		model="",
+		custom_endpoint=""
+	):
+		provider = (provider or "groq").strip().lower()
+		api_key = (api_key or "").strip()
+
+		if provider != "custom" and not api_key:
+			raise ValueError("API key is not configured. Please enter your API key in Voice Input settings.")
+
+		if provider == "custom" and not (custom_endpoint or "").strip():
+			raise ValueError("Custom API endpoint URL is not configured in Voice Input settings.")
 
 		if not wav_path or not os.path.exists(wav_path):
 			raise ValueError("Audio recording file not found.")
@@ -100,70 +290,28 @@ class SpeechRecognizer:
 		if rms < 35:
 			return ""
 
-		lang_code = speech_lang.split("-")[0].lower() if speech_lang else "id"
+		if provider == "groq":
+			chosen_model = (model or "whisper-large-v3-turbo").strip()
+			text = self._transcribe_openai_compatible(
+				self.GROQ_API_URL, wav_path, wav_bytes, chosen_model, speech_lang, api_key, "Groq"
+			)
+		elif provider == "openai":
+			chosen_model = (model or "whisper-1").strip()
+			text = self._transcribe_openai_compatible(
+				self.OPENAI_API_URL, wav_path, wav_bytes, chosen_model, speech_lang, api_key, "OpenAI"
+			)
+		elif provider == "gemini":
+			chosen_model = (model or "gemini-2.5-flash").strip()
+			text = self._transcribe_gemini(wav_bytes, chosen_model, speech_lang, api_key)
+		elif provider == "deepgram":
+			chosen_model = (model or "nova-3").strip()
+			text = self._transcribe_deepgram(wav_bytes, chosen_model, speech_lang, api_key)
+		elif provider == "custom":
+			chosen_model = (model or "whisper-1").strip()
+			text = self._transcribe_openai_compatible(
+				custom_endpoint.strip(), wav_path, wav_bytes, chosen_model, speech_lang, api_key, "Custom"
+			)
+		else:
+			raise ValueError(f"Unsupported speech provider: {provider}")
 
-		boundary = f"----WebKitFormBoundary{uuid.uuid4().hex}"
-		body = bytearray()
-
-		def add_field(name, value):
-			body.extend(f"--{boundary}\r\n".encode("utf-8"))
-			body.extend(f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode("utf-8"))
-			body.extend(f"{value}\r\n".encode("utf-8"))
-
-		add_field("model", "whisper-large-v3")
-		add_field("language", lang_code)
-		add_field("response_format", "json")
-		add_field("temperature", "0.0")
-
-		filename = os.path.basename(wav_path)
-		body.extend(f"--{boundary}\r\n".encode("utf-8"))
-		body.extend(
-			f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'.encode("utf-8")
-		)
-		body.extend(b"Content-Type: audio/wav\r\n\r\n")
-		body.extend(wav_bytes)
-		body.extend(b"\r\n")
-		body.extend(f"--{boundary}--\r\n".encode("utf-8"))
-
-		headers = {
-			"Authorization": f"Bearer {api_key.strip()}",
-			"Content-Type": f"multipart/form-data; boundary={boundary}",
-			"Content-Length": str(len(body)),
-			"User-Agent": "NVDA-VoiceInput-Addon/1.0.3"
-		}
-
-		req = urllib.request.Request(
-			self.GROQ_API_URL,
-			data=bytes(body),
-			headers=headers,
-			method="POST"
-		)
-
-		try:
-			with urllib.request.urlopen(req, timeout=20) as response:
-				response_content = response.read().decode("utf-8")
-				data = json.loads(response_content)
-				text = data.get("text", "").strip()
-
-				cleaned_check = text.lower().strip(" .!?,;:")
-				if cleaned_check in [h.strip(" .!?,;:") for h in WHISPER_SILENCE_HALLUCINATIONS]:
-					if rms < 800:
-						return ""
-
-				return text
-		except urllib.error.HTTPError as e:
-			error_body = ""
-			try:
-				error_body = e.read().decode("utf-8")
-				err_json = json.loads(error_body)
-				err_msg = err_json.get("error", {}).get("message", "")
-				if err_msg:
-					raise ValueError(f"Groq API Error: {err_msg}")
-			except Exception:
-				pass
-			if e.code == 401:
-				raise ValueError("Invalid Groq API key. Please check your key in settings.")
-			elif e.code == 429:
-				raise ValueError("Groq rate limit reached. Please try again in a moment.")
-			else:
-				raise ValueError(f"Server error (HTTP {e.code}).")
+		return self._clean_hallucination(text, rms)

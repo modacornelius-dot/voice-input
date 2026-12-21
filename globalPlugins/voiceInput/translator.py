@@ -7,9 +7,9 @@ import urllib.error
 def translate_to_target(text, source_lang, target_lang):
 	if not text or not target_lang:
 		return text
-	sl = source_lang.split("-")[0].lower()
+	sl = source_lang.split("-")[0].lower() if source_lang else "auto"
 	tl = target_lang.lower()
-	if sl == tl:
+	if sl != "auto" and sl == tl:
 		return text
 
 	try:
@@ -36,7 +36,8 @@ def translate_to_target(text, source_lang, target_lang):
 		pass
 
 	try:
-		url = f"https://api.mymemory.translated.net/get?q={urllib.parse.quote(text)}&langpair={sl}|{tl}"
+		mm_sl = "autodetect" if sl == "auto" else sl
+		url = f"https://api.mymemory.translated.net/get?q={urllib.parse.quote(text)}&langpair={mm_sl}|{tl}"
 		req = urllib.request.Request(
 			url,
 			headers={

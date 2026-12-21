@@ -2,6 +2,7 @@ import os
 import threading
 import urllib.error
 
+import api
 import globalPluginHandler
 import gui
 import config
@@ -9,7 +10,7 @@ import ui
 import core
 import scriptHandler
 
-from .settings import VoiceInputSettingsPanel, confspec
+from .settings import VoiceInputSettingsPanel, confspec, get_active_api_key
 from .sound import play_sound
 from .keyboard import type_text
 from .punctuation import apply_punctuations
@@ -32,12 +33,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(VoiceInputSettingsPanel)
 		self.recognizer = SpeechRecognizer()
 		self.lock = threading.Lock()
+		self.last_transcript = ""
 
 	def terminate(self):
 		try:
 			gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(VoiceInputSettingsPanel)
 		except (ValueError, AttributeError):
 			pass
+		if self.recognizer.is_recording:
+			self.recognizer.cancel()
 		super(GlobalPlugin, self).terminate()
 
 	@scriptHandler.script(
@@ -50,6 +54,44 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				self.start_recording()
 			else:
 				self.stop_recording()
+
+	@scriptHandler.script(
+		description="Cancels active voice dictation recording without transcribing.",
+		gesture="kb:nvda+alt+shift+v"
+	)
+	def script_cancelDictation(self, gesture):
+		with self.lock:
+			if self.recognizer.is_recording:
+				self.recognizer.cancel()
+				play_sound("cancel")
+				notify("Recording cancelled.")
+			else:
+				notify("No active recording.")
+
+	@scriptHandler.script(
+		description="Toggles real-time translation of dictated speech on or off.",
+		gesture="kb:nvda+alt+shift+t"
+	)
+	def script_toggleTranslation(self, gesture):
+		current = config.conf.get("voiceInput", {}).get("enableTranslation", False)
+		new_val = not current
+		config.conf["voiceInput"]["enableTranslation"] = new_val
+		if new_val:
+			target_lang = config.conf.get("voiceInput", {}).get("targetLanguage", "en")
+			ui.message(f"Voice Input translation enabled ({target_lang}).")
+		else:
+			ui.message("Voice Input translation disabled.")
+
+	@scriptHandler.script(
+		description="Copies the last dictated transcription to the clipboard.",
+		gesture="kb:nvda+alt+shift+c"
+	)
+	def script_copyLastTranscript(self, gesture):
+		if self.last_transcript:
+			api.copyToClip(self.last_transcript)
+			ui.message("Last transcription copied to clipboard.")
+		else:
+			ui.message("No previous transcription available.")
 
 	def start_recording(self):
 		try:
@@ -75,22 +117,39 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return
 
 		try:
-			api_key = config.conf.get("voiceInput", {}).get("apiKey", "").strip()
-			speech_lang = config.conf.get("voiceInput", {}).get("speechLanguage", "id-ID")
-			transcript = self.recognizer.transcribe(wav_path, speech_lang=speech_lang, api_key=api_key)
+			sec = config.conf.get("voiceInput", {})
+			provider = sec.get("provider", "groq")
+			api_key = get_active_api_key(sec)
+			speech_lang = sec.get("speechLanguage", "id-ID")
+			if provider == "custom":
+				model = sec.get("customModel", "whisper-1")
+				custom_endpoint = sec.get("customEndpoint", "")
+			else:
+				model = sec.get("model", "")
+				custom_endpoint = ""
+
+			transcript = self.recognizer.transcribe(
+				wav_path,
+				speech_lang=speech_lang,
+				api_key=api_key,
+				provider=provider,
+				model=model,
+				custom_endpoint=custom_endpoint
+			)
 
 			if not transcript:
 				play_sound("error")
 				notify("Voice not recognized.")
 				return
 
-			if config.conf.get("voiceInput", {}).get("enablePunctuation", True):
+			if sec.get("enablePunctuation", True):
 				transcript = apply_punctuations(transcript)
 
-			if config.conf.get("voiceInput", {}).get("enableTranslation", False):
-				target_lang = config.conf.get("voiceInput", {}).get("targetLanguage", "en")
+			if sec.get("enableTranslation", False):
+				target_lang = sec.get("targetLanguage", "en")
 				transcript = translate_to_target(transcript, speech_lang, target_lang)
 
+			self.last_transcript = transcript
 			play_sound("success")
 			type_text(transcript)
 

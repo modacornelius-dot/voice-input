@@ -15,6 +15,9 @@ def play_sound(sound_type):
 				winsound.Beep(1200, 100)
 			elif sound_type == "stop":
 				winsound.Beep(600, 150)
+			elif sound_type == "cancel":
+				winsound.Beep(500, 80)
+				winsound.Beep(350, 100)
 			elif sound_type == "success":
 				winsound.Beep(1200, 80)
 				time.sleep(0.04)

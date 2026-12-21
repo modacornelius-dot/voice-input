@@ -18,10 +18,10 @@ PUNCTUATION_RULES = [
 	(r'\b(plus|tambah)\b', '+'),
 	(r'\b(equals|equal to|sama dengan)\b', '='),
 	(r'\b(percent|persen)\b', '%'),
-	(r'\b(asterisk|star|bintang)\b', '*'),
-	(r'\b(at sign|at|keong)\b', '@'),
+	(r'\b(asterisk|bintang)\b', '*'),
+	(r'\b(at sign|tanda at|keong)\b', '@'),
 	(r'\b(comma|koma)\b', ','),
-	(r'\b(period|full stop|dot|titik)\b', '.')
+	(r'\b(period|full stop|titik)\b', '.')
 ]
 
 
@@ -50,13 +50,6 @@ def apply_punctuations(text):
 	text = re.sub(r'[ \t]+\n', '\n', text)
 	text = re.sub(r'\n[ \t]+', '\n', text)
 	text = re.sub(r'[ \t]{2,}', ' ', text)
-
-	text = re.sub(r'\bguw\b', 'gua', text)
-	text = re.sub(r'\bGuw\b', 'Gua', text)
-	text = re.sub(r'\bGUW\b', 'GUA', text)
-	text = re.sub(r'\bgue\b', 'gua', text)
-	text = re.sub(r'\bGue\b', 'Gua', text)
-	text = re.sub(r'\bGUE\b', 'GUA', text)
 
 	text = re.sub(r'^[,\.\?!:;\s]+', '', text)
 
