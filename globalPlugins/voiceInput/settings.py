@@ -6,6 +6,7 @@ import webbrowser
 import wx
 import gui
 import config
+import addonHandler
 
 from .donate import request_donations
 
@@ -14,33 +15,35 @@ try:
 except (ImportError, AttributeError):
 	SettingsPanel = gui.SettingsPanel
 
+addonHandler.initTranslation()
+
 CURRENT_VERSION = "1.0.4"
 
 PROVIDERS = [
-	("groq", "Groq Cloud (Free & Ultra-Fast)"),
-	("gemini", "Google Gemini (Free Tier Available)"),
-	("openai", "OpenAI (Whisper / GPT-4o Transcribe)"),
-	("deepgram", "Deepgram (Nova-3 / Nova-2)"),
-	("custom", "Custom OpenAI-Compatible API")
+	("groq", _("Groq Cloud (Free tier available, API key required)")),
+	("gemini", _("Google Gemini (Free tier available, API key required)")),
+	("openai", _("OpenAI (Whisper / GPT-4o Transcribe)")),
+	("deepgram", _("Deepgram (Nova-3 / Nova-2)")),
+	("custom", _("Custom OpenAI-Compatible API"))
 ]
 
 PROVIDER_MODELS = {
 	"groq": [
-		("whisper-large-v3-turbo", "Whisper Large v3 Turbo (Fastest)"),
-		("whisper-large-v3", "Whisper Large v3 (Highest Accuracy)")
+		("whisper-large-v3-turbo", _("Whisper Large v3 Turbo (Fastest)")),
+		("whisper-large-v3", _("Whisper Large v3 (Highest Accuracy)"))
 	],
 	"gemini": [
-		("gemini-2.5-flash", "Gemini 2.5 Flash (Recommended)"),
-		("gemini-2.0-flash", "Gemini 2.0 Flash")
+		("gemini-2.5-flash", _("Gemini 2.5 Flash (Recommended)")),
+		("gemini-2.0-flash", _("Gemini 2.0 Flash"))
 	],
 	"openai": [
-		("gpt-4o-mini-transcribe", "GPT-4o Mini Transcribe"),
-		("gpt-4o-transcribe", "GPT-4o Transcribe"),
-		("whisper-1", "Whisper 1")
+		("gpt-4o-mini-transcribe", _("GPT-4o Mini Transcribe")),
+		("gpt-4o-transcribe", _("GPT-4o Transcribe")),
+		("whisper-1", _("Whisper 1"))
 	],
 	"deepgram": [
-		("nova-3", "Nova-3 (Latest)"),
-		("nova-2", "Nova-2")
+		("nova-3", _("Nova-3 (Latest)")),
+		("nova-2", _("Nova-2"))
 	],
 	"custom": []
 }
@@ -62,45 +65,45 @@ PROVIDER_KEY_URLS = {
 }
 
 SPEECH_LANGUAGES = [
-	("auto", "Auto-detect"),
-	("id-ID", "Indonesian (Indonesia)"),
-	("en-US", "English (United States)"),
-	("en-GB", "English (United Kingdom)"),
-	("ar-SA", "Arabic (Saudi Arabia)"),
-	("zh-CN", "Chinese (Simplified)"),
-	("fr-FR", "French (France)"),
-	("de-DE", "German (Germany)"),
-	("it-IT", "Italian (Italy)"),
-	("ja-JP", "Japanese (Japan)"),
-	("ko-KR", "Korean (South Korea)"),
-	("pt-BR", "Portuguese (Brazil)"),
-	("ru-RU", "Russian (Russia)"),
-	("es-ES", "Spanish (Spain)"),
-	("th-TH", "Thai (Thailand)"),
-	("tr-TR", "Turkish (Turkey)"),
-	("vi-VN", "Vietnamese (Vietnam)")
+	("auto", _("Auto-detect")),
+	("id-ID", _("Indonesian (Indonesia)")),
+	("en-US", _("English (United States)")),
+	("en-GB", _("English (United Kingdom)")),
+	("ar-SA", _("Arabic (Saudi Arabia)")),
+	("zh-CN", _("Chinese (Simplified)")),
+	("fr-FR", _("French (France)")),
+	("de-DE", _("German (Germany)")),
+	("it-IT", _("Italian (Italy)")),
+	("ja-JP", _("Japanese (Japan)")),
+	("ko-KR", _("Korean (South Korea)")),
+	("pt-BR", _("Portuguese (Brazil)")),
+	("ru-RU", _("Russian (Russia)")),
+	("es-ES", _("Spanish (Spain)")),
+	("th-TH", _("Thai (Thailand)")),
+	("tr-TR", _("Turkish (Turkey)")),
+	("vi-VN", _("Vietnamese (Vietnam)"))
 ]
 
 TARGET_LANGUAGES = [
-	("en", "English"),
-	("id", "Indonesian"),
-	("ar", "Arabic"),
-	("zh-CN", "Chinese (Simplified)"),
-	("nl", "Dutch"),
-	("fr", "French"),
-	("de", "German"),
-	("it", "Italian"),
-	("ja", "Japanese"),
-	("jv", "Javanese"),
-	("ko", "Korean"),
-	("ms", "Malay"),
-	("pt", "Portuguese"),
-	("ru", "Russian"),
-	("es", "Spanish"),
-	("su", "Sundanese"),
-	("th", "Thai"),
-	("tr", "Turkish"),
-	("vi", "Vietnamese")
+	("en", _("English")),
+	("id", _("Indonesian")),
+	("ar", _("Arabic")),
+	("zh-CN", _("Chinese (Simplified)")),
+	("nl", _("Dutch")),
+	("fr", _("French")),
+	("de", _("German")),
+	("it", _("Italian")),
+	("ja", _("Japanese")),
+	("jv", _("Javanese")),
+	("ko", _("Korean")),
+	("ms", _("Malay")),
+	("pt", _("Portuguese")),
+	("ru", _("Russian")),
+	("es", _("Spanish")),
+	("su", _("Sundanese")),
+	("th", _("Thai")),
+	("tr", _("Turkish")),
+	("vi", _("Vietnamese"))
 ]
 
 confspec = {
@@ -130,7 +133,7 @@ def get_active_api_key(conf_section=None):
 
 
 class VoiceInputSettingsPanel(SettingsPanel):
-	title = "Voice Input"
+	title = _("Voice Input")
 
 	def makeSettings(self, settingsSizer):
 		sHelper = gui.guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
@@ -146,7 +149,7 @@ class VoiceInputSettingsPanel(SettingsPanel):
 
 		provider_choices = [name for pid, name in PROVIDERS]
 		self.providerChoice = sHelper.addLabeledControl(
-			"Speech recognition provider:",
+			_("Speech recognition provider:"),
 			wx.Choice,
 			choices=provider_choices
 		)
@@ -155,30 +158,30 @@ class VoiceInputSettingsPanel(SettingsPanel):
 		self.providerChoice.Bind(wx.EVT_CHOICE, self.onProviderChange)
 
 		self.modelChoice = sHelper.addLabeledControl(
-			"Speech model:",
+			_("Speech model:"),
 			wx.Choice,
 			choices=[]
 		)
 
 		self.apiKeyText = sHelper.addLabeledControl(
-			"API key:",
+			_("API key:"),
 			wx.TextCtrl
 		)
 		self.apiKeyText.SetValue(self._temp_keys.get(self._active_provider, ""))
 
 		self.getApiKeyButton = sHelper.addItem(
-			wx.Button(self, label="Get API key...")
+			wx.Button(self, label=_("Get API key..."))
 		)
 		self.getApiKeyButton.Bind(wx.EVT_BUTTON, self.onGetApiKey)
 
 		self.customEndpointText = sHelper.addLabeledControl(
-			"Custom API endpoint URL (Custom provider only):",
+			_("Custom API endpoint URL (Custom provider only):"),
 			wx.TextCtrl
 		)
 		self.customEndpointText.SetValue(sec.get("customEndpoint", ""))
 
 		self.customModelText = sHelper.addLabeledControl(
-			"Custom model name (Custom provider only):",
+			_("Custom model name (Custom provider only):"),
 			wx.TextCtrl
 		)
 		self.customModelText.SetValue(sec.get("customModel", "whisper-1"))
@@ -187,7 +190,7 @@ class VoiceInputSettingsPanel(SettingsPanel):
 
 		speech_choices = [name for code, name in SPEECH_LANGUAGES]
 		self.speechLanguageChoice = sHelper.addLabeledControl(
-			"Speech recognition language:",
+			_("Speech recognition language:"),
 			wx.Choice,
 			choices=speech_choices
 		)
@@ -195,20 +198,21 @@ class VoiceInputSettingsPanel(SettingsPanel):
 		speech_idx = next((i for i, (code, name) in enumerate(SPEECH_LANGUAGES) if code == cur_speech), 0)
 		self.speechLanguageChoice.SetSelection(speech_idx)
 
+		# Translators: "koma" is an actual supported spoken punctuation command.
 		self.enablePunctuationCb = sHelper.addItem(
-			wx.CheckBox(self, label="Automatically convert spoken punctuation to symbols (e.g. koma -> ,)")
+			wx.CheckBox(self, label=_("Automatically convert spoken punctuation to symbols (e.g. koma -> ,)"))
 		)
 		self.enablePunctuationCb.SetValue(sec.get("enablePunctuation", True))
 
 		self.enableTranslationCb = sHelper.addItem(
-			wx.CheckBox(self, label="Translate transcription to another language")
+			wx.CheckBox(self, label=_("Translate transcription to another language"))
 		)
 		self.enableTranslationCb.SetValue(sec.get("enableTranslation", False))
 		self.enableTranslationCb.Bind(wx.EVT_CHECKBOX, self.onToggleTranslation)
 
 		target_choices = [name for code, name in TARGET_LANGUAGES]
 		self.targetLanguageChoice = sHelper.addLabeledControl(
-			"Target translation language:",
+			_("Target translation language:"),
 			wx.Choice,
 			choices=target_choices
 		)
@@ -218,22 +222,22 @@ class VoiceInputSettingsPanel(SettingsPanel):
 		self.targetLanguageChoice.Enable(self.enableTranslationCb.GetValue())
 
 		self.soundFeedbackCb = sHelper.addItem(
-			wx.CheckBox(self, label="Play sound feedback")
+			wx.CheckBox(self, label=_("Play sound feedback"))
 		)
 		self.soundFeedbackCb.SetValue(sec.get("soundFeedback", True))
 
 		self.voiceFeedbackCb = sHelper.addItem(
-			wx.CheckBox(self, label="Announce status messages with speech")
+			wx.CheckBox(self, label=_("Announce status messages with speech"))
 		)
 		self.voiceFeedbackCb.SetValue(sec.get("voiceFeedback", True))
 
 		self.checkForUpdatesButton = sHelper.addItem(
-			wx.Button(self, label="Check for updates...")
+			wx.Button(self, label=_("Check for updates..."))
 		)
 		self.checkForUpdatesButton.Bind(wx.EVT_BUTTON, self.onCheckForUpdates)
 
 		self.donateButton = sHelper.addItem(
-			wx.Button(self, label="Support / Donate...")
+			wx.Button(self, label=_("Support / Donate..."))
 		)
 		self.donateButton.Bind(wx.EVT_BUTTON, self.onDonate)
 
@@ -243,7 +247,7 @@ class VoiceInputSettingsPanel(SettingsPanel):
 		self.modelChoice.Clear()
 
 		if provider == "custom":
-			self.modelChoice.Append("Defined in Custom model name")
+			self.modelChoice.Append(_("Defined in Custom model name"))
 			self.modelChoice.SetSelection(0)
 			self.modelChoice.Enable(False)
 			self.customEndpointText.Enable(True)
@@ -292,18 +296,18 @@ class VoiceInputSettingsPanel(SettingsPanel):
 					return [int(x) for x in v.split(".") if x.isdigit()]
 
 				if _parse_version(latest_tag) > _parse_version(CURRENT_VERSION):
-					msg = f"A new version of Voice Input (v{latest_tag}) is available.\n\nWould you like to open the download page?"
+					msg = _("A new version of Voice Input (v{latest_tag}) is available.\n\nWould you like to open the download page?").format(latest_tag=latest_tag)
 					def _prompt():
-						res = gui.messageBox(msg, "Voice Input Update", wx.YES_NO | wx.ICON_INFORMATION)
+						res = gui.messageBox(msg, _("Voice Input Update"), wx.YES_NO | wx.ICON_INFORMATION)
 						if res == wx.YES:
 							webbrowser.open(release_url)
 					wx.CallAfter(_prompt)
 				else:
-					msg = f"Voice Input is up to date (version {CURRENT_VERSION})."
-					wx.CallAfter(lambda: gui.messageBox(msg, "Voice Input Update", wx.OK | wx.ICON_INFORMATION))
+					msg = _("Voice Input is up to date (version {version}).").format(version=CURRENT_VERSION)
+					wx.CallAfter(lambda: gui.messageBox(msg, _("Voice Input Update"), wx.OK | wx.ICON_INFORMATION))
 		except Exception:
-			msg = "Failed to check for updates. Please check your internet connection."
-			wx.CallAfter(lambda: gui.messageBox(msg, "Voice Input Update", wx.OK | wx.ICON_ERROR))
+			msg = _("Failed to check for updates. Please check your internet connection.")
+			wx.CallAfter(lambda: gui.messageBox(msg, _("Voice Input Update"), wx.OK | wx.ICON_ERROR))
 
 	def onToggleTranslation(self, evt):
 		self.targetLanguageChoice.Enable(self.enableTranslationCb.GetValue())
