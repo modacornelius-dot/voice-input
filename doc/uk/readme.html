@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Довідка додатка «Голосове введення» для NVDA</title>
+<style>
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	line-height: 1.6;
+	color: #24292e;
+	max-width: 860px;
+	margin: 0 auto;
+	padding: 24px;
+}
+h1, h2, h3 {
+	color: #1a1f2c;
+	border-bottom: 1px solid #eaecef;
+	padding-bottom: 0.3em;
+}
+h1 {
+	font-size: 2em;
+}
+h2 {
+	font-size: 1.5em;
+	margin-top: 24px;
+}
+table {
+	border-collapse: collapse;
+	width: 100%;
+	margin: 16px 0;
+}
+th, td {
+	border: 1px solid #dfe2e5;
+	padding: 8px 12px;
+	text-align: left;
+}
+th {
+	background-color: #f6f8fa;
+	font-weight: 600;
+}
+tr:nth-child(even) {
+	background-color: #fdfdfd;
+}
+code, kbd {
+	background-color: #f3f4f6;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-family: Consolas, "Courier New", monospace;
+	font-size: 0.9em;
+}
+kbd {
+	border: 1px solid #d1d5db;
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+ul, ol {
+	padding-left: 24px;
+}
+li {
+	margin-bottom: 6px;
+}
+.meta-info {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 12px 16px;
+	margin-bottom: 20px;
+}
+.meta-info p {
+	margin: 4px 0;
+}
+</style>
+</head>
+<body>
+
+<h1>Голосове введення (Voice Input) для NVDA</h1>
+
+<div class="meta-info">
+	<p><strong>Автор:</strong> CYBER ZEN</p>
+	<p><strong>Версія:</strong> 1.0.4</p>
+	<p><strong>Підтримувані постачальники послуг розпізнавання мовлення:</strong> Groq Cloud, Google Gemini, OpenAI, Deepgram і користувацькі API, сумісні з OpenAI</p>
+	<p><strong>Мінімальна версія NVDA:</strong> 2019.3</p>
+	<p><strong>Остання перевірена версія NVDA:</strong> 2026.2</p>
+	<p><strong>Сумісність:</strong> Windows 7 / 8 / 10 / 11 (32- та 64-розрядні версії)</p>
+</div>
+
+<h2>Загальна інформація</h2>
+<p><strong>Голосове введення</strong> — додаток для NVDA, який забезпечує надзвичайно швидке перетворення мовлення на текст незалежно від фокуса, інтелектуальне розпізнавання продиктованих розділових знаків і багатомовний переклад у реальному часі безпосередньо в будь-якій активній програмі Windows.</p>
+
+<h3>Що нового у версії 1.0.4</h3>
+<ul>
+	<li><strong>Підтримка API кількох постачальників.</strong> Можна вибрати Groq Cloud (<code>whisper-large-v3-turbo</code> / <code>whisper-large-v3</code>), Google Gemini (<code>gemini-2.5-flash</code> / <code>gemini-2.0-flash</code>), OpenAI (<code>gpt-4o-mini-transcribe</code> / <code>gpt-4o-transcribe</code> / <code>whisper-1</code>), Deepgram (<code>nova-3</code> / <code>nova-2</code>) або будь-яку кінцеву точку користувацького API, сумісного з OpenAI.</li>
+	<li><strong>Автоматичне визначення мови мовлення.</strong> Диктуйте природно будь-якою мовою без ручного перемикання мовних налаштувань.</li>
+	<li><strong>Нові комбінації клавіш.</strong> Скасування поточного запису (<kbd>NVDA</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>), увімкнення або вимкнення перекладу (<kbd>NVDA</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>) і копіювання останнього розпізнаного тексту (<kbd>NVDA</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>).</li>
+	<li><strong>Виправлення розділових знаків англійською та повідомлень про помилки.</strong> Виправлено помилку, через яку англійське слово <code>at</code> перетворювалося на <code>@</code>, і вдосконалено повідомлення про помилки API постачальників.</li>
+</ul>
+
+<h2>Довідник команд для диктування розділових знаків</h2>
+<table>
+	<thead>
+		<tr>
+			<th>Слова для диктування (англійською / індонезійською)</th>
+			<th>Символ, що вставляється</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr><td><code>period</code> / <code>full stop</code> / <code>titik</code></td><td><code>.</code></td></tr>
+		<tr><td><code>comma</code> / <code>koma</code></td><td><code>,</code></td></tr>
+		<tr><td><code>question mark</code> / <code>tanda tanya</code></td><td><code>?</code></td></tr>
+		<tr><td><code>exclamation mark</code> / <code>tanda seru</code></td><td><code>!</code></td></tr>
+		<tr><td><code>colon</code> / <code>titik dua</code></td><td><code>:</code></td></tr>
+		<tr><td><code>semicolon</code> / <code>titik koma</code></td><td><code>;</code></td></tr>
+		<tr><td><code>open parenthesis</code> / <code>buka kurung</code></td><td><code>(</code></td></tr>
+		<tr><td><code>close parenthesis</code> / <code>tutup kurung</code></td><td><code>)</code></td></tr>
+		<tr><td><code>open quote</code> / <code>buka petik</code> / <code>kutip dua</code></td><td><code>"</code></td></tr>
+		<tr><td><code>close quote</code> / <code>tutup petik</code></td><td><code>"</code></td></tr>
+		<tr><td><code>single quote</code> / <code>petik satu</code> / <code>kutip satu</code></td><td><code>'</code></td></tr>
+		<tr><td><code>new line</code> / <code>baris baru</code> / <code>paragraf baru</code></td><td><code>\n</code> (Enter)</td></tr>
+		<tr><td><code>slash</code> / <code>garis miring</code></td><td><code>/</code></td></tr>
+		<tr><td><code>backslash</code> / <code>garis miring terbalik</code></td><td><code>\</code></td></tr>
+		<tr><td><code>underscore</code> / <code>garis bawah</code></td><td><code>_</code></td></tr>
+		<tr><td><code>hyphen</code> / <code>dash</code> / <code>minus</code> / <code>strip</code></td><td><code>-</code></td></tr>
+		<tr><td><code>plus</code> / <code>tambah</code></td><td><code>+</code></td></tr>
+		<tr><td><code>equals</code> / <code>sama dengan</code></td><td><code>=</code></td></tr>
+		<tr><td><code>percent</code> / <code>persen</code></td><td><code>%</code></td></tr>
+		<tr><td><code>asterisk</code> / <code>bintang</code></td><td><code>*</code></td></tr>
+		<tr><td><code>at sign</code> / <code>tanda at</code> / <code>keong</code></td><td><code>@</code></td></tr>
+	</tbody>
+</table>
+
+<h2>Комбінації клавіш</h2>
+<ul>
+	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd> — почати або зупинити запис голосового диктування.</li>
+	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> — скасувати поточний запис без розпізнавання мовлення.</li>
+	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> — увімкнути або вимкнути переклад у реальному часі.</li>
+	<li><kbd>NVDA</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> — скопіювати останній продиктований текст до буфера обміну.</li>
+</ul>
+<p>Ви можете будь-коли змінити комбінації клавіш у меню <strong>NVDA &gt; Параметри &gt; Жести вводу &gt; Голосове введення</strong>.</p>
+
+<h2>Швидке налаштування</h2>
+<p>Для роботи з хмарними постачальниками послуг розпізнавання мовлення потрібен ключ API, зокрема для безкоштовних тарифів Groq Cloud і Google Gemini. Користувацький локальний API, сумісний з OpenAI, можна використовувати без ключа, якщо сервер це дозволяє.</p>
+<ol>
+	<li>У меню NVDA відкрийте <strong>Параметри</strong> &gt; <strong>Налаштування</strong> та виберіть категорію <strong>Голосове введення</strong>.</li>
+	<li>Виберіть потрібного <strong>постачальника послуг розпізнавання мовлення</strong> (Groq Cloud, Google Gemini, OpenAI, Deepgram або користувацький API, сумісний з OpenAI) і <strong>модель розпізнавання мовлення</strong>.</li>
+	<li>Натисніть <strong>Отримати ключ API...</strong>, щоб відкрити консоль постачальника, створіть ключ, вставте його в поле <strong>Ключ API</strong> і натисніть <strong>OK</strong>.</li>
+</ol>
+
+<h3>Розпізнавання мовлення та переклад українською</h3>
+<ul>
+	<li>Для диктування українською в налаштуваннях додатка виберіть <strong>Мова розпізнавання мовлення</strong> &gt; <strong>Українська (Україна)</strong>.</li>
+	<li>Для перекладу продиктованого іншою мовою тексту українською ввімкніть <strong>Перекладати розпізнаний текст іншою мовою</strong> та в списку <strong>Мова перекладу</strong> виберіть <strong>Українська</strong>.</li>
+	<li>Натисніть <strong>OK</strong>, щоб зберегти налаштування.</li>
+</ul>
+
+<h2>Підтримка та пожертви</h2>
+<p>«Голосове введення» — безкоштовний додаток із відкритим вихідним кодом. Якщо він допомагає вам у повсякденній роботі чи навчанні, ви можете підтримати подальшу розробку через <a href="https://sociabuzz.com/corneliusmoda/tribe" target="_blank">SociaBuzz (PayPal, банківська картка, Google Pay, Apple Pay та індонезійські електронні гаманці)</a>.</p>
+
+<h2>Системні вимоги</h2>
+<ul>
+	<li>Програма зчитування з екрана NVDA 2019.3 або новіша.</li>
+	<li>Справний мікрофон.</li>
+	<li>Активне з'єднання з інтернетом (або локальний сервер Whisper, сумісний з OpenAI).</li>
+</ul>
+
+</body>
+</html>

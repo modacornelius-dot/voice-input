@@ -1,0 +1,496 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: voiceInput 1.0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 16:20+0200\n"
+"PO-Revision-Date: 2026-12-21 16:21+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? "
+"1 : 2);\n"
+"X-Generator: Poedit 3.10\n"
+"X-Poedit-Basepath: ../../..\n"
+"X-Poedit-KeywordsList: _\n"
+"X-Poedit-SearchPath-0: globalPlugins\n"
+
+#: globalPlugins/voiceInput/__init__.py:32 globalPlugins/voiceInput/settings.py:138
+msgid "Voice Input"
+msgstr "Голосове введення"
+
+#: globalPlugins/voiceInput/__init__.py:51
+msgid "Starts or stops voice dictation recording."
+msgstr "Починає або зупиняє запис голосового диктування."
+
+#: globalPlugins/voiceInput/__init__.py:62
+msgid "Cancels active voice dictation recording without transcribing."
+msgstr "Скасовує поточний запис голосового диктування без розпізнавання мовлення."
+
+#: globalPlugins/voiceInput/__init__.py:70
+msgid "Recording cancelled."
+msgstr "Запис скасовано."
+
+#: globalPlugins/voiceInput/__init__.py:72
+msgid "No active recording."
+msgstr "Немає активного запису."
+
+#: globalPlugins/voiceInput/__init__.py:75
+msgid "Toggles real-time translation of dictated speech on or off."
+msgstr "Перемикає переклад продиктованого мовлення в реальному часі."
+
+#. Translators: target_lang is the language code selected in settings.
+#: globalPlugins/voiceInput/__init__.py:85
+#, python-brace-format
+msgid "Voice Input translation enabled ({target_lang})."
+msgstr "Переклад у додатку «Голосове введення» увімкнено ({target_lang})."
+
+#: globalPlugins/voiceInput/__init__.py:87
+msgid "Voice Input translation disabled."
+msgstr "Переклад у додатку «Голосове введення» вимкнено."
+
+#: globalPlugins/voiceInput/__init__.py:90
+msgid "Copies the last dictated transcription to the clipboard."
+msgstr "Копіює останній продиктований текст до буфера обміну."
+
+#: globalPlugins/voiceInput/__init__.py:96
+msgid "Last transcription copied to clipboard."
+msgstr "Останній розпізнаний текст скопійовано до буфера обміну."
+
+#: globalPlugins/voiceInput/__init__.py:98
+msgid "No previous transcription available."
+msgstr "Попереднього розпізнаного тексту немає."
+
+#: globalPlugins/voiceInput/__init__.py:104
+msgid "Recording started."
+msgstr "Запис розпочато."
+
+#: globalPlugins/voiceInput/__init__.py:111
+msgid "Processing..."
+msgstr "Обробка..."
+
+#: globalPlugins/voiceInput/__init__.py:146
+msgid "Voice not recognized."
+msgstr "Мовлення не розпізнано."
+
+#: globalPlugins/voiceInput/__init__.py:162
+msgid "Internet connection error."
+msgstr "Помилка з'єднання з інтернетом."
+
+#: globalPlugins/voiceInput/__init__.py:168
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Помилка: {error}"
+
+#: globalPlugins/voiceInput/settings.py:23
+msgid "Groq Cloud (Free tier available, API key required)"
+msgstr "Groq Cloud (доступний безкоштовний тариф, потрібен ключ API)"
+
+#: globalPlugins/voiceInput/settings.py:24
+msgid "Google Gemini (Free tier available, API key required)"
+msgstr "Google Gemini (доступний безкоштовний тариф, потрібен ключ API)"
+
+#: globalPlugins/voiceInput/settings.py:25
+msgid "OpenAI (Whisper / GPT-4o Transcribe)"
+msgstr "OpenAI (Whisper / GPT-4o Transcribe)"
+
+#: globalPlugins/voiceInput/settings.py:26
+msgid "Deepgram (Nova-3 / Nova-2)"
+msgstr "Deepgram (Nova-3 / Nova-2)"
+
+#: globalPlugins/voiceInput/settings.py:27
+msgid "Custom OpenAI-Compatible API"
+msgstr "Користувацький API, сумісний з OpenAI"
+
+#: globalPlugins/voiceInput/settings.py:32
+msgid "Whisper Large v3 Turbo (Fastest)"
+msgstr "Whisper Large v3 Turbo (найшвидша)"
+
+#: globalPlugins/voiceInput/settings.py:33
+msgid "Whisper Large v3 (Highest Accuracy)"
+msgstr "Whisper Large v3 (найвища точність)"
+
+#: globalPlugins/voiceInput/settings.py:36
+msgid "Gemini 2.5 Flash (Recommended)"
+msgstr "Gemini 2.5 Flash (рекомендована)"
+
+#: globalPlugins/voiceInput/settings.py:37
+msgid "Gemini 2.0 Flash"
+msgstr "Gemini 2.0 Flash"
+
+#: globalPlugins/voiceInput/settings.py:40
+msgid "GPT-4o Mini Transcribe"
+msgstr "GPT-4o Mini Transcribe"
+
+#: globalPlugins/voiceInput/settings.py:41
+msgid "GPT-4o Transcribe"
+msgstr "GPT-4o Transcribe"
+
+#: globalPlugins/voiceInput/settings.py:42
+msgid "Whisper 1"
+msgstr "Whisper 1"
+
+#: globalPlugins/voiceInput/settings.py:45
+msgid "Nova-3 (Latest)"
+msgstr "Nova-3 (найновіша)"
+
+#: globalPlugins/voiceInput/settings.py:46
+msgid "Nova-2"
+msgstr "Nova-2"
+
+#: globalPlugins/voiceInput/settings.py:68
+msgid "Auto-detect"
+msgstr "Автоматичне визначення"
+
+#: globalPlugins/voiceInput/settings.py:69
+msgid "Indonesian (Indonesia)"
+msgstr "Індонезійська (Індонезія)"
+
+#: globalPlugins/voiceInput/settings.py:70
+msgid "English (United States)"
+msgstr "Англійська (США)"
+
+#: globalPlugins/voiceInput/settings.py:71
+msgid "English (United Kingdom)"
+msgstr "Англійська (Велика Британія)"
+
+#: globalPlugins/voiceInput/settings.py:72
+msgid "Arabic (Saudi Arabia)"
+msgstr "Арабська (Саудівська Аравія)"
+
+#: globalPlugins/voiceInput/settings.py:73 globalPlugins/voiceInput/settings.py:92
+msgid "Chinese (Simplified)"
+msgstr "Китайська (спрощена)"
+
+#: globalPlugins/voiceInput/settings.py:74
+msgid "French (France)"
+msgstr "Французька (Франція)"
+
+#: globalPlugins/voiceInput/settings.py:75
+msgid "German (Germany)"
+msgstr "Німецька (Німеччина)"
+
+#: globalPlugins/voiceInput/settings.py:76
+msgid "Italian (Italy)"
+msgstr "Італійська (Італія)"
+
+#: globalPlugins/voiceInput/settings.py:77
+msgid "Japanese (Japan)"
+msgstr "Японська (Японія)"
+
+#: globalPlugins/voiceInput/settings.py:78
+msgid "Korean (South Korea)"
+msgstr "Корейська (Південна Корея)"
+
+#: globalPlugins/voiceInput/settings.py:79
+msgid "Portuguese (Brazil)"
+msgstr "Португальська (Бразилія)"
+
+#: globalPlugins/voiceInput/settings.py:80
+msgid "Russian (Russia)"
+msgstr "Російська (Росія)"
+
+#: globalPlugins/voiceInput/settings.py:81
+msgid "Spanish (Spain)"
+msgstr "Іспанська (Іспанія)"
+
+#: globalPlugins/voiceInput/settings.py:82
+msgid "Thai (Thailand)"
+msgstr "Тайська (Таїланд)"
+
+#: globalPlugins/voiceInput/settings.py:83
+msgid "Turkish (Turkey)"
+msgstr "Турецька (Туреччина)"
+
+#: globalPlugins/voiceInput/settings.py:84
+msgid "Vietnamese (Vietnam)"
+msgstr "В'єтнамська (В'єтнам)"
+
+#: globalPlugins/voiceInput/settings.py:85
+msgid "Ukrainian (Ukraine)"
+msgstr "Українська (Україна)"
+
+#: globalPlugins/voiceInput/settings.py:89
+msgid "English"
+msgstr "Англійська"
+
+#: globalPlugins/voiceInput/settings.py:90
+msgid "Indonesian"
+msgstr "Індонезійська"
+
+#: globalPlugins/voiceInput/settings.py:91
+msgid "Arabic"
+msgstr "Арабська"
+
+#: globalPlugins/voiceInput/settings.py:93
+msgid "Dutch"
+msgstr "Нідерландська"
+
+#: globalPlugins/voiceInput/settings.py:94
+msgid "French"
+msgstr "Французька"
+
+#: globalPlugins/voiceInput/settings.py:95
+msgid "German"
+msgstr "Німецька"
+
+#: globalPlugins/voiceInput/settings.py:96
+msgid "Italian"
+msgstr "Італійська"
+
+#: globalPlugins/voiceInput/settings.py:97
+msgid "Japanese"
+msgstr "Японська"
+
+#: globalPlugins/voiceInput/settings.py:98
+msgid "Javanese"
+msgstr "Яванська"
+
+#: globalPlugins/voiceInput/settings.py:99
+msgid "Korean"
+msgstr "Корейська"
+
+#: globalPlugins/voiceInput/settings.py:100
+msgid "Malay"
+msgstr "Малайська"
+
+#: globalPlugins/voiceInput/settings.py:101
+msgid "Portuguese"
+msgstr "Португальська"
+
+#: globalPlugins/voiceInput/settings.py:102
+msgid "Russian"
+msgstr "Російська"
+
+#: globalPlugins/voiceInput/settings.py:103
+msgid "Spanish"
+msgstr "Іспанська"
+
+#: globalPlugins/voiceInput/settings.py:104
+msgid "Sundanese"
+msgstr "Сунданська"
+
+#: globalPlugins/voiceInput/settings.py:105
+msgid "Thai"
+msgstr "Тайська"
+
+#: globalPlugins/voiceInput/settings.py:106
+msgid "Turkish"
+msgstr "Турецька"
+
+#: globalPlugins/voiceInput/settings.py:107
+msgid "Vietnamese"
+msgstr "В'єтнамська"
+
+#: globalPlugins/voiceInput/settings.py:108
+msgid "Ukrainian"
+msgstr "Українська"
+
+#: globalPlugins/voiceInput/settings.py:154
+msgid "Speech recognition provider:"
+msgstr "Постачальник послуг розпізнавання мовлення:"
+
+#: globalPlugins/voiceInput/settings.py:163
+msgid "Speech model:"
+msgstr "Модель розпізнавання мовлення:"
+
+#: globalPlugins/voiceInput/settings.py:169
+msgid "API key:"
+msgstr "Ключ API:"
+
+#: globalPlugins/voiceInput/settings.py:175
+msgid "Get API key..."
+msgstr "Отримати ключ API..."
+
+#: globalPlugins/voiceInput/settings.py:180
+msgid "Custom API endpoint URL (Custom provider only):"
+msgstr "URL кінцевої точки API (лише для користувацького постачальника):"
+
+#: globalPlugins/voiceInput/settings.py:186
+msgid "Custom model name (Custom provider only):"
+msgstr "Назва користувацької моделі (лише для користувацького постачальника):"
+
+#: globalPlugins/voiceInput/settings.py:195
+msgid "Speech recognition language:"
+msgstr "Мова розпізнавання мовлення:"
+
+#: globalPlugins/voiceInput/settings.py:205
+msgid "Automatically convert spoken punctuation to symbols (English and Indonesian only)"
+msgstr "Автоматично перетворювати продиктовані розділові знаки на символи (лише англійською та індонезійською)"
+
+#: globalPlugins/voiceInput/settings.py:210
+msgid "Translate transcription to another language"
+msgstr "Перекладати розпізнаний текст іншою мовою"
+
+#: globalPlugins/voiceInput/settings.py:217
+msgid "Target translation language:"
+msgstr "Мова перекладу:"
+
+#: globalPlugins/voiceInput/settings.py:227
+msgid "Play sound feedback"
+msgstr "Відтворювати звукові сигнали"
+
+#: globalPlugins/voiceInput/settings.py:232
+msgid "Announce status messages with speech"
+msgstr "Озвучувати повідомлення про стан"
+
+#: globalPlugins/voiceInput/settings.py:237
+msgid "Check for updates..."
+msgstr "Перевірити наявність оновлень..."
+
+#: globalPlugins/voiceInput/settings.py:242
+msgid "Support / Donate..."
+msgstr "Підтримати / Пожертвувати..."
+
+#: globalPlugins/voiceInput/settings.py:252
+msgid "Defined in Custom model name"
+msgstr "Визначається в полі «Назва користувацької моделі»"
+
+#: globalPlugins/voiceInput/settings.py:301
+#, python-brace-format
+msgid ""
+"A new version of Voice Input (v{latest_tag}) is available.\n"
+"\n"
+"Would you like to open the download page?"
+msgstr ""
+"Доступна нова версія додатка «Голосове введення» (v{latest_tag}).\n"
+"\n"
+"Бажаєте відкрити сторінку завантаження?"
+
+#: globalPlugins/voiceInput/settings.py:303 globalPlugins/voiceInput/settings.py:309
+#: globalPlugins/voiceInput/settings.py:312
+msgid "Voice Input Update"
+msgstr "Оновлення додатка «Голосове введення»"
+
+#: globalPlugins/voiceInput/settings.py:308
+#, python-brace-format
+msgid "Voice Input is up to date (version {version})."
+msgstr "Встановлено останню версію додатка «Голосове введення» ({version})."
+
+#: globalPlugins/voiceInput/settings.py:311
+msgid "Failed to check for updates. Please check your internet connection."
+msgstr "Не вдалося перевірити наявність оновлень. Перевірте з'єднання з інтернетом."
+
+#: globalPlugins/voiceInput/recognizer.py:51
+msgid "Failed to open recording device."
+msgstr "Не вдалося відкрити пристрій запису."
+
+#: globalPlugins/voiceInput/recognizer.py:59
+msgid "Failed to set audio format."
+msgstr "Не вдалося встановити формат аудіо."
+
+#: globalPlugins/voiceInput/recognizer.py:64
+msgid "Failed to start recording."
+msgstr "Не вдалося розпочати запис."
+
+#: globalPlugins/voiceInput/recognizer.py:120
+#, python-brace-format
+msgid "{provider_label} API Error: {err_msg}"
+msgstr "Помилка API {provider_label}: {err_msg}"
+
+#: globalPlugins/voiceInput/recognizer.py:124
+#, python-brace-format
+msgid "Invalid {provider_label} API key. Please check your key in Voice Input settings."
+msgstr "Недійсний ключ API {provider_label}. Перевірте ключ у налаштуваннях додатка «Голосове введення»."
+
+#: globalPlugins/voiceInput/recognizer.py:128
+#, python-brace-format
+msgid "{provider_label} rate limit reached. Please try again in a moment."
+msgstr "Досягнуто обмеження частоти запитів до {provider_label}. Спробуйте ще раз за мить."
+
+#: globalPlugins/voiceInput/recognizer.py:131
+#, python-brace-format
+msgid "{provider_label} server error (HTTP {code})."
+msgstr "Помилка сервера {provider_label} (HTTP {code})."
+
+#: globalPlugins/voiceInput/recognizer.py:284
+msgid "API key is not configured. Please enter your API key in Voice Input settings."
+msgstr "Ключ API не налаштовано. Введіть ключ API у налаштуваннях додатка «Голосове введення»."
+
+#: globalPlugins/voiceInput/recognizer.py:287
+msgid "Custom API endpoint URL is not configured in Voice Input settings."
+msgstr "У налаштуваннях додатка «Голосове введення» не вказано URL кінцевої точки користувацького API."
+
+#: globalPlugins/voiceInput/recognizer.py:290
+msgid "Audio recording file not found."
+msgstr "Аудіофайл запису не знайдено."
+
+#: globalPlugins/voiceInput/recognizer.py:294
+msgid "Recording too short."
+msgstr "Запис надто короткий."
+
+#: globalPlugins/voiceInput/recognizer.py:323
+msgid "Custom"
+msgstr "Користувацький"
+
+#: globalPlugins/voiceInput/recognizer.py:326
+#, python-brace-format
+msgid "Unsupported speech provider: {provider}"
+msgstr "Непідтримуваний постачальник послуг розпізнавання мовлення: {provider}"
+
+#: globalPlugins/voiceInput/donate.py:21
+msgid "&Message"
+msgstr "&Повідомлення"
+
+#: globalPlugins/voiceInput/donate.py:35
+msgid "&Donate Worldwide (PayPal / Card / Google Pay / Local)"
+msgstr "По&жертвувати з будь-якої країни (PayPal / картка / Google Pay / місцеві платіжні системи)"
+
+#: globalPlugins/voiceInput/donate.py:40
+msgid "Copy Donation &Link"
+msgstr "Копіювати поси&лання для пожертви"
+
+#: globalPlugins/voiceInput/donate.py:44
+msgid "&Close"
+msgstr "&Закрити"
+
+#: globalPlugins/voiceInput/donate.py:57
+msgid "Donation page opened in your browser. Thank you for your support!"
+msgstr "Сторінку для пожертв відкрито у вашому браузері. Дякуємо за підтримку!"
+
+#: globalPlugins/voiceInput/donate.py:64
+msgid "Donation link copied to clipboard. Thank you for supporting Voice Input!"
+msgstr "Посилання для пожертви скопійовано до буфера обміну. Дякуємо за підтримку додатка «Голосове введення»!"
+
+#: globalPlugins/voiceInput/donate.py:80
+msgid "Support the Future of Voice Input"
+msgstr "Підтримайте майбутнє додатка «Голосове введення»"
+
+#: globalPlugins/voiceInput/donate.py:83
+#, python-brace-format
+msgid ""
+"Thank you for using Voice Input for NVDA!\n"
+"\n"
+"Voice Input is a free, open-source accessibility add-on built to make speech-to-text dictation and real-time "
+"translation fast and effortless for screen reader users worldwide.\n"
+"\n"
+"In version 1.0.4, Voice Input now supports multiple AI speech providers (Groq, Google Gemini, OpenAI, "
+"Deepgram, and any Custom OpenAI-compatible API), auto language detection, and new quick shortcuts.\n"
+"\n"
+"If Voice Input helps your daily work or studies, please consider supporting its continued development with a "
+"small donation via SociaBuzz (supports PayPal, Visa/Mastercard, Google Pay, Apple Pay, and Indonesian e-"
+"wallets).\n"
+"\n"
+"Donation link: {donation_url}\n"
+"\n"
+"Every contribution—no matter how small—is deeply appreciated!"
+msgstr ""
+"Дякуємо, що користуєтеся додатком «Голосове введення» для NVDA!\n"
+"\n"
+"«Голосове введення» — безкоштовний додаток із відкритим вихідним кодом, створений для того, щоб користувачі "
+"програм зчитування з екрана в усьому світі могли швидко й легко диктувати текст і перекладати його в "
+"реальному часі.\n"
+"\n"
+"У версії 1.0.4 додаток «Голосове введення» підтримує кілька постачальників послуг розпізнавання мовлення на "
+"основі ШІ (Groq, Google Gemini, OpenAI, Deepgram і будь-який користувацький API, сумісний з OpenAI), "
+"автоматичне визначення мови та нові комбінації клавіш.\n"
+"\n"
+"Якщо «Голосове введення» допомагає вам у повсякденній роботі чи навчанні, будь ласка, розгляньте можливість "
+"підтримати подальшу розробку невеликою пожертвою через SociaBuzz (підтримуються PayPal, Visa/Mastercard, "
+"Google Pay, Apple Pay та індонезійські електронні гаманці).\n"
+"\n"
+"Посилання для пожертви: {donation_url}\n"
+"\n"
+"Ми щиро вдячні за кожен внесок, незалежно від його розміру!"
